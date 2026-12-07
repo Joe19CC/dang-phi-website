@@ -1,0 +1,19 @@
+# 关键 SEO 防护：禁止搜索引擎收录 Cloudflare Pages 默认的 *.pages.dev 域名及预览分支链接
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://*.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# 全局安全响应头
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# 静态样式与图片长期缓存（提升 Core Web Vitals 访问速度）
+/*.css
+  Cache-Control: public, max-age=604800
+
+/assets/*
+  Cache-Control: public, max-age=2592000

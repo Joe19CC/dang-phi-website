@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 企业主域名 Sitemap
+Sitemap: https://dang-phi.com/sitemap.xml
