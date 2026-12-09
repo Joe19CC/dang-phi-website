@@ -1,14 +1,16 @@
-# Dang Phi Industrial and Trading Limited. — Official Website
+# Dang Phi Industrial and Trading Limited. — Global B2B Website
 
-Static corporate website for [dang-phi.com](https://dang-phi.com/), hosted on Cloudflare Pages with GitHub automated deployment.
+Multilingual B2B corporate website for **DANG PHI** ([dang-phi.com](https://dang-phi.com/)), engineered for Google SEO and Google Ads landing page performance on Cloudflare Pages.
 
-## Project Structure
+## Languages & URLs (Static SEO + `hreflang`)
+- **English (Default)**: `/`
+- **Spanish**: `/es/`
+- **German**: `/de/`
+- **French**: `/fr/`
+- **Japanese**: `/ja/`
 
-- `index.html`: Corporate homepage (SEO metadata, Open Graph, JSON-LD structured data, FAQ)
-- `styles.css`: Lightweight responsive stylesheet
-- `robots.txt`: Search engine crawler directives & Sitemap reference
-- `sitemap.xml`: XML sitemap
-- `_headers`: Cloudflare Pages HTTP headers (`noindex` on `*.pages.dev`, security & cache headers)
-- `_redirects`: Cloudflare Pages 301 redirect rules
-- `.github/PULL_REQUEST_TEMPLATE.md`: Pull Request review checklist
-- `.github/CODEOWNERS`: Code owner review configuration
+## Key Technical SEO & Google Ads Features
+- Static HTML per language with bidirectional `hreflang` tags (`en`, `es`, `de`, `fr`, `ja`, `x-default`) and localized `sitemap.xml`
+- Structured data (`Organization`, `WebSite`, `FAQPage` JSON-LD)
+- `dataLayer` event (`b2b_rfq_submit`) ready for Google Tag Manager / Google Ads Conversion Tracking
+- Cloudflare Pages `_headers` blocking `*.pages.dev` indexing (`X-Robots-Tag: noindex, nofollow`)
