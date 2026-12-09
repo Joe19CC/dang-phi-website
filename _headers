@@ -11,6 +11,16 @@ https://*.pages.dev/*
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
 
-# Long-term caching for static assets (Core Web Vitals & Google Ads speed score)
-/assets/*
+# Short cache for CSS/JS so design updates appear immediately
+/assets/*.css
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/*.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Long-term caching for immutable images and vector logos
+/assets/images/*
+  Cache-Control: public, max-age=2592000
+
+/assets/logos/*
   Cache-Control: public, max-age=2592000
