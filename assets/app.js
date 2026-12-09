@@ -37,6 +37,27 @@
     });
   }
 
+  // Remember explicit user language choice so manual switching is always respected
+  document.querySelectorAll(".lang-menu a, .footer-links a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var href = link.getAttribute("href") || "";
+      var map = {
+        "/": "en",
+        "/es/": "es",
+        "/de/": "de",
+        "/fr/": "fr",
+        "/ja/": "ja",
+        "/vi/": "vi",
+        "/th/": "th"
+      };
+      if (map[href]) {
+        try {
+          localStorage.setItem("dp_lang_pref", map[href]);
+        } catch (err) {}
+      }
+    });
+  });
+
   var form = document.querySelector("[data-rfq-form]");
   if (!form) return;
 
