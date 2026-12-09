@@ -89,7 +89,7 @@
     }
 
     function openMailto() {
-      var to = form.getAttribute("data-mailto") || "sales@dang-phi.com";
+      var to = form.getAttribute("data-mailto") || "jeremy.lee@dang-phi.com";
       var subject = encodeURIComponent("[B2B RFQ] " + category + " - " + company);
       var body = encodeURIComponent(
         "Company: " + company + "\n" +
