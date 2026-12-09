@@ -15,6 +15,28 @@
     });
   }
 
+  var langDropdown = document.querySelector("[data-lang-dropdown]");
+  var langTrigger = document.querySelector("[data-lang-trigger]");
+  if (langDropdown && langTrigger) {
+    langTrigger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = langDropdown.classList.toggle("open");
+      langTrigger.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.addEventListener("click", function (e) {
+      if (!langDropdown.contains(e.target)) {
+        langDropdown.classList.remove("open");
+        langTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        langDropdown.classList.remove("open");
+        langTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   var form = document.querySelector("[data-rfq-form]");
   if (!form) return;
 

@@ -11,6 +11,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://dang-phi.com/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dang-phi.com/fr/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://dang-phi.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dang-phi.com/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://dang-phi.com/th/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dang-phi.com/" />
   </url>
   <url>
@@ -23,6 +25,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://dang-phi.com/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dang-phi.com/fr/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://dang-phi.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dang-phi.com/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://dang-phi.com/th/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dang-phi.com/" />
   </url>
   <url>
@@ -35,6 +39,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://dang-phi.com/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dang-phi.com/fr/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://dang-phi.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dang-phi.com/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://dang-phi.com/th/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dang-phi.com/" />
   </url>
   <url>
@@ -47,6 +53,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://dang-phi.com/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dang-phi.com/fr/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://dang-phi.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dang-phi.com/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://dang-phi.com/th/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dang-phi.com/" />
   </url>
   <url>
@@ -59,6 +67,36 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://dang-phi.com/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://dang-phi.com/fr/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://dang-phi.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dang-phi.com/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://dang-phi.com/th/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dang-phi.com/" />
+  </url>
+  <url>
+    <loc>https://dang-phi.com/vi/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dang-phi.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://dang-phi.com/es/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://dang-phi.com/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dang-phi.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dang-phi.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dang-phi.com/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://dang-phi.com/th/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dang-phi.com/" />
+  </url>
+  <url>
+    <loc>https://dang-phi.com/th/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dang-phi.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://dang-phi.com/es/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://dang-phi.com/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dang-phi.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dang-phi.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://dang-phi.com/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://dang-phi.com/th/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dang-phi.com/" />
   </url>
 </urlset>

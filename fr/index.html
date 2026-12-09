@@ -14,6 +14,8 @@
   <link rel="alternate" hreflang="de" href="https://dang-phi.com/de/" />
   <link rel="alternate" hreflang="fr" href="https://dang-phi.com/fr/" />
   <link rel="alternate" hreflang="ja" href="https://dang-phi.com/ja/" />
+  <link rel="alternate" hreflang="vi" href="https://dang-phi.com/vi/" />
+  <link rel="alternate" hreflang="th" href="https://dang-phi.com/th/" />
   <link rel="alternate" hreflang="x-default" href="https://dang-phi.com/" />
 
   <meta property="og:type" content="website" />
@@ -22,7 +24,7 @@
   <meta property="og:description" content="Usines au Vietnam, en Thaïlande et au Cambodge avec studios de design en Italie et à New York. Capacité annuelle de 80M+ lunettes." />
   <meta property="og:image" content="https://dang-phi.com/assets/images/hero-factory.jpg" />
 
-  <link rel="stylesheet" href="/assets/styles.css?v=20261209" />
+  <link rel="stylesheet" href="/assets/styles.css?v=20261209b" />
 </head>
 <body>
   <header class="site-header">
@@ -48,12 +50,21 @@
           </ul>
         </nav>
 
-        <div class="lang-switcher" aria-label="Sélecteur de Langue">
-          <a href="/" hreflang="en">EN</a>
-          <a href="/es/" hreflang="es">ES</a>
-          <a href="/de/" hreflang="de">DE</a>
-          <a href="/fr/" class="active" hreflang="fr">FR</a>
-          <a href="/ja/" hreflang="ja">JA</a>
+        <div class="lang-dropdown" data-lang-dropdown>
+          <button type="button" class="lang-trigger" data-lang-trigger aria-expanded="false" aria-haspopup="true" aria-label="Choisir la langue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>FR</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="lang-menu" role="menu">
+            <a href="/" hreflang="en" role="menuitem"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/es/" hreflang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/de/" hreflang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/" class="active" hreflang="fr" role="menuitem"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/ja/" hreflang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/vi/" hreflang="vi" role="menuitem"><span>Tiếng Việt</span><span class="lang-code">VI</span></a>
+            <a href="/th/" hreflang="th" role="menuitem"><span>ไทย</span><span class="lang-code">TH</span></a>
+          </div>
         </div>
 
         <a href="#rfq" class="btn btn-gold btn-nav">Demander un Devis</a>
@@ -470,11 +481,13 @@
         <a href="/de/">Deutsch</a>
         <a href="/fr/">Français</a>
         <a href="/ja/">日本語</a>
+        <a href="/vi/">Tiếng Việt</a>
+        <a href="/th/">ไทย</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/app.js?v=20261209" defer></script>
+  <script src="/assets/app.js?v=20261209b" defer></script>
 </body>
 </html>
