@@ -1,21 +1,26 @@
 :root {
-  --navy-950: #071122;
-  --navy-900: #0c1b33;
-  --navy-800: #14284b;
-  --gold-500: #c89b3c;
-  --gold-600: #b08328;
-  --gold-100: #fbf5e6;
+  --navy-950: #071a2b;
+  --navy-900: #0c253d;
+  --navy-800: #133657;
+  --brand-500: #1e8dc6;
+  --brand-600: #1574a6;
+  --brand-300: #66c4f2;
+  --brand-100: #e8f5fc;
+  --gold-500: #1e8dc6;
+  --gold-600: #1574a6;
+  --gold-100: #e8f5fc;
+  --star-amber: #f59e0b;
   --slate-900: #0f172a;
   --slate-700: #334155;
   --slate-500: #64748b;
   --slate-200: #e2e8f0;
   --slate-100: #f1f5f9;
   --bg: #ffffff;
-  --bg-soft: #f8fafc;
+  --bg-soft: #f5f9fc;
   --radius: 12px;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 20px 50px rgba(7, 17, 34, 0.16);
+  --shadow-sm: 0 2px 8px rgba(7, 26, 43, 0.05);
+  --shadow-md: 0 12px 32px rgba(7, 26, 43, 0.09);
+  --shadow-lg: 0 20px 50px rgba(7, 26, 43, 0.16);
 }
 
 *,
@@ -88,17 +93,15 @@ a:hover {
   color: #ffffff;
 }
 
-.brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--gold-500), #e5be68);
-  color: var(--navy-950);
-  font-weight: 900;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 2px;
+  box-shadow: 0 2px 10px rgba(30, 141, 198, 0.28);
+  flex-shrink: 0;
 }
 
 .brand-sub {
@@ -160,7 +163,7 @@ a:hover {
 .lang-trigger:hover,
 .lang-dropdown.open .lang-trigger {
   background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(200, 155, 60, 0.65);
+  border-color: rgba(30, 141, 198, 0.8);
 }
 
 .lang-trigger svg {
@@ -263,13 +266,14 @@ a:hover {
 }
 
 .btn-gold {
-  background: var(--gold-500);
-  color: var(--navy-950);
+  background: var(--brand-500);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(30, 141, 198, 0.28);
 }
 
 .btn-gold:hover {
-  background: #d8ac4d;
-  color: var(--navy-950);
+  background: var(--brand-600);
+  color: #ffffff;
 }
 
 .btn-ghost {
@@ -311,7 +315,7 @@ a:hover {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, rgba(7, 17, 34, 0.94) 35%, rgba(12, 27, 51, 0.72) 100%);
+  background: linear-gradient(108deg, rgba(7, 26, 43, 0.94) 36%, rgba(12, 37, 61, 0.76) 100%);
 }
 
 .hero-content {
@@ -326,9 +330,9 @@ a:hover {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(200, 155, 60, 0.16);
-  border: 1px solid rgba(200, 155, 60, 0.42);
-  color: #f3d286;
+  background: rgba(30, 141, 198, 0.2);
+  border: 1px solid rgba(102, 196, 242, 0.45);
+  color: #9edbfa;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -398,14 +402,14 @@ a:hover {
 
 .kpi-item {
   padding: 8px 16px;
-  border-left: 2px solid rgba(200, 155, 60, 0.55);
+  border-left: 3px solid var(--brand-500);
 }
 
 .kpi-item strong {
   display: block;
   font-size: clamp(1.7rem, 3vw, 2.3rem);
   font-weight: 800;
-  color: #f3d286;
+  color: var(--brand-300);
   line-height: 1.15;
 }
 
@@ -445,7 +449,7 @@ a:hover {
 }
 
 .section-dark .section-tag {
-  color: #f3d286;
+  color: var(--brand-300);
 }
 
 .section-head h2 {
@@ -804,7 +808,7 @@ a:hover {
 .brand-tile:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(200, 155, 60, 0.5);
+  border-color: rgba(30, 141, 198, 0.55);
 }
 
 .brand-tile img {
@@ -837,7 +841,7 @@ a:hover {
 }
 
 .stars {
-  color: var(--gold-500);
+  color: var(--star-amber);
   font-size: 1.05rem;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -879,7 +883,7 @@ a:hover {
 
 .dark-card h3 {
   margin: 0 0 10px;
-  color: #f3d286;
+  color: var(--brand-300);
   font-size: 1.15rem;
 }
 
@@ -961,7 +965,7 @@ a:hover {
 
 .contact-meta strong {
   display: block;
-  color: #f3d286;
+  color: var(--brand-300);
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1018,8 +1022,8 @@ a:hover {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  outline: 2px solid rgba(200, 155, 60, 0.35);
-  border-color: var(--gold-500);
+  outline: 2px solid rgba(30, 141, 198, 0.3);
+  border-color: var(--brand-500);
 }
 
 .form-status {
@@ -1058,7 +1062,7 @@ a:hover {
 }
 
 .footer-links a:hover {
-  color: #f3d286;
+  color: var(--brand-300);
 }
 
 /* Responsive */
