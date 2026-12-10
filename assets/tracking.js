@@ -9,9 +9,9 @@
  *   - b2b_phone_click       (when buyer clicks tel: link)
  */
 window.DANG_PHI_TRACKING = {
-  GTM_ID: "",      // e.g. "GTM-XXXXXXX"
-  GA4_ID: "",      // e.g. "G-XXXXXXXXXX"
-  CLARITY_ID: ""   // e.g. "xxxxxxxxxx"
+  GTM_ID: "GTM-P5X7NPKM",
+  GA4_ID: "",      // Loaded cleanly via GTM-P5X7NPKM once published
+  CLARITY_ID: ""   // Optional: paste Microsoft Clarity ID here
 };
 
 (function () {
