@@ -1,3 +1,5 @@
 # Cloudflare Pages 301 Redirects
 /en  /  301
 /en/  /  301
+/contact  /#rfq  301
+/contact/  /#rfq  301
