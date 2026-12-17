@@ -1242,6 +1242,152 @@ a:hover {
   }
 }
 
+/* GEO & SEO Editorial Pillar Pages */
+.guide-hero {
+  background: linear-gradient(115deg, var(--navy-950) 0%, var(--navy-800) 100%);
+  color: #ffffff;
+  padding: 68px 0 60px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a {
+  color: var(--brand-300);
+}
+
+.guide-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  line-height: 1.18;
+  max-width: 880px;
+}
+
+.guide-hero p {
+  margin: 0;
+  font-size: 1.06rem;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 760px;
+}
+
+.takeaway-box {
+  background: var(--brand-100);
+  border-left: 4px solid var(--brand-500);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 36px;
+}
+
+.takeaway-box h2 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  color: var(--navy-900);
+}
+
+.takeaway-box ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--slate-900);
+  display: grid;
+  gap: 8px;
+  font-size: 0.94rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.geo-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 0.92rem;
+}
+
+.geo-table th,
+.geo-table td {
+  padding: 15px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--slate-200);
+  vertical-align: top;
+}
+
+.geo-table thead th {
+  background: var(--navy-900);
+  color: #ffffff;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.geo-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.geo-table tbody tr:nth-child(even) {
+  background: var(--bg-soft);
+}
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.step-card {
+  background: #ffffff;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--brand-100);
+  color: var(--brand-600);
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.step-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--slate-700);
+}
+
+@media (max-width: 960px) {
+  .step-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .grid-4 {
