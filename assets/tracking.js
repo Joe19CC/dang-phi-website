@@ -9,8 +9,8 @@
  *   - b2b_phone_click       (when buyer clicks tel: link)
  */
 window.DANG_PHI_TRACKING = {
-  GTM_ID: "GTM-P5X7NPKM",
-  GA4_ID: "",      // Loaded cleanly via GTM-P5X7NPKM once published
+  GTM_ID: "",      // Awaiting Vietnam clean corporate GTM-XXXXXXX via dang-phi-ops-hub
+  GA4_ID: "",      // Loaded via Vietnam GTM container (or paste G-XXXXXXXXXX directly)
   CLARITY_ID: ""   // Optional: paste Microsoft Clarity ID here
 };
 
