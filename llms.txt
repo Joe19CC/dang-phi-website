@@ -19,9 +19,13 @@
 - **Official YouTube Channel**: https://www.youtube.com/@dangphieyewear (DANG PHI Eyewear OEM)
 
 ## Primary Pages & B2B Guides
-- [Official B2B Homepage (English)](https://dang-phi.com/): Overview of global manufacturing, 4 product lines, verified clients, certifications, and B2B RFQ form.
+- [Official B2B Homepage (English)](https://dang-phi.com/): Overview of global manufacturing, product lines, verified clients, certifications, and B2B RFQ form.
 - [Vietnam & Thailand Eyewear OEM/ODM Factory](https://dang-phi.com/vietnam-thailand-eyewear-oem/): Tariff-resilient Southeast Asia sunglasses, optical, reading, and safety eyewear manufacturing.
 - [Smart Audio Glasses OEM/ODM Manufacturer](https://dang-phi.com/smart-audio-glasses-oem/): Open-ear Bluetooth audio sunglasses and blue-light smart frames manufactured in Vietnam & Thailand.
+- [Custom Acetate Eyewear OEM Manufacturer](https://dang-phi.com/custom-acetate-eyewear-oem/): Handcrafted cellulose acetate, bio-acetate & GRS optical/sunglasses frames from Vietnam & Thailand.
+- [Private Label Reading Glasses OEM (EU-MDR)](https://dang-phi.com/reading-glasses-oem-eu-mdr/): EU-MDR Class I, cGMP & Topcon lab-verified reading glasses and blue-light readers for pharmacies and mass retail.
+- [Safety & Sport Eyewear OEM Factory](https://dang-phi.com/safety-sport-eyewear-oem/): High-impact ANSI Z87.1 / EN 166 safety glasses and TR90 performance sport eyewear from Thailand (100,000 m²) & Vietnam.
+- [Private Label Eyewear MOQ & Lead Time Guide (2026)](https://dang-phi.com/private-label-eyewear-moq-guide/): OEM vs. ODM tooling, MOQ benchmarks, sampling timelines, and FOB/DDP shipping reference.
 - [Vietnam & Thailand vs. China Eyewear Manufacturing Guide (2026)](https://dang-phi.com/vietnam-vs-china-eyewear-manufacturing/): B2B comparison of tariffs, capacity, FOB/DDP logistics, and SKU migration playbook.
 - [EU-MDR, ISO 9001, BSCI & GRS Eyewear Compliance Guide](https://dang-phi.com/eu-mdr-grs-eyewear-compliance/): Retail compliance matrix, sustainable recycled materials, and in-house Topcon optical lab testing standards.
 
