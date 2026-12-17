@@ -101,6 +101,7 @@
 
       var payload = {
         _subject: "[DANG PHI B2B RFQ] " + category + " - " + company,
+        _cc: "joe.chen@dang-phi.com",
         _template: "table",
         _captcha: "false",
         _replyto: email,
