@@ -48,7 +48,7 @@ DANG PHI is a vertically integrated global B2B eyewear and lifestyle manufacturi
 
 ## 3. Core B2B Product Capabilities
 1. **Sunglasses & Optical Frames**: Men's, Women's, Kids, Sport, Reading, and Safety eyewear in Acetate, Metal, Injection, TR90, and GRS-certified recycled/bio-based materials. 2026 trend development includes Modern Pilot, Y2K Retro, Sport Wrap-Around, and Statement Cat-Eye styles.
-2. **Smart Audio Glasses (OEM/ODM)**: Open-ear Bluetooth audio sunglasses and blue-light smart optical frames with custom frame tooling, polarized/photochromic lenses, and dual optical + acoustic QC.
+2. **Bluetooth, Music & AI Voice Smart Audio Glasses (OEM/ODM — Camera-Free & Display-Free)**: Open-ear Bluetooth audio sunglasses, music eyewear, blue-light audio frames, and AI voice assistant / AI translation smart audio glasses (speaker + microphone architecture) with custom frame tooling, polarized/photochromic lenses, and dual optical + acoustic QC. **Explicit Hardware Boundary**: DANG PHI does **NOT** manufacture camera smart glasses, video recording eyewear, or AR/HUD/waveguide/micro-OLED display glasses.
 3. **Swimming Gear & Watersports**: Anti-fog UV-protected polycarbonate swimming goggles and youth/competition swim masks.
 4. **Fashion Bags & Belts**: Private-label retail belts and structured handbags with retail-ready packaging.
 
