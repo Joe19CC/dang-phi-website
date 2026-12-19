@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DANG PHI 总部数据看板（中文独立版）</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <style>
+    :root {
+      --bg: #f3f7fb;
+      --surface: #ffffff;
+      --navy: #071a2b;
+      --brand: #1e8dc6;
+      --brand-dark: #1574a6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue-bg: #e0f2fe;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--brand);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-row img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #94c5e3;
+      margin: 0;
+    }
+    .badge-iso {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      background: rgba(30, 141, 198, 0.22);
+      border: 1px solid rgba(148, 197, 227, 0.4);
+      color: #e0f2fe;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+    .login-card {
+      max-width: 440px;
+      margin: 64px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 12px 32px rgba(7, 26, 43, 0.08);
+    }
+    .login-card h2 { margin: 0 0 8px; font-size: 20px; }
+    .login-card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(30, 141, 198, 0.15); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-outline.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-danger-sm {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid #fecaca;
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-danger-sm:hover { background: var(--red-bg); }
+    .err-msg { color: var(--red); font-size: 13px; margin-top: 10px; min-height: 20px; }
+    .hidden { display: none !important; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .meta-time { font-size: 13px; color: var(--muted); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .kpi-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-val { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .kpi.highlight { border-left: 4px solid var(--brand); }
+    .kpi.green { border-left: 4px solid var(--green); }
+    .kpi.amber { border-left: 4px solid #d97706; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .panel h3 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rep-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .rep-cell {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .rep-cell strong { display: block; font-size: 20px; color: var(--navy); }
+    .rep-cell span { font-size: 12px; color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f8fbfe; }
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-rfq { background: var(--green-bg); color: var(--green); }
+    .tag-wa { background: #d1fae5; color: #047857; }
+    .tag-email { background: var(--blue-bg); color: var(--brand-dark); }
+    .tag-phone { background: var(--amber-bg); color: var(--amber); }
+    .tag-view { background: #f1f5f9; color: #475569; }
+    .tag-ads { background: var(--purple-bg); color: var(--purple); }
+    .tag-vn { background: #fee2e2; color: #991b1b; }
+    .tag-th { background: #dbeafe; color: #1d4ed8; }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .select {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .empty { color: var(--muted); text-align: center; padding: 28px 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-row">
+      <img src="/assets/images/logo-dp.png" alt="DANG PHI" />
+      <div>
+        <h1 class="brand-title">DANG PHI 总部业务数据看板（中文独立版）</h1>
+        <p class="brand-sub">运行于自有 Cloudflare D1 数据库 · 实时记录越/泰业务线索点击 · 100% 物理隔离越南谷歌账号</p>
+      </div>
+    </div>
+    <div class="badge-iso">独立采集 · 仅总部可见 · 不关联越南 Ads</div>
+  </header>
+
+  <main class="wrap">
+    <!-- Login View -->
+    <section id="loginView" class="login-card">
+      <h2>总部看板安全登录</h2>
+      <p>请输入在 Cloudflare 服务端配置的访问密码以查看实时中文统计数据。</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="keyInput">访问密码</label>
+          <input id="keyInput" type="password" class="input" placeholder="输入总部访问密码" required autocomplete="current-password" />
+        </div>
+        <div class="field" style="display:flex;align-items:center;gap:8px;">
+          <input id="rememberCheck" type="checkbox" checked />
+          <label for="rememberCheck" style="margin:0;font-weight:400;cursor:pointer;">在本机浏览器记住密码（下次打开免输入）</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">进入中文数据看板</button>
+        <div id="loginError" class="err-msg" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashView" class="hidden">
+      <div class="toolbar">
+        <div class="pill-group" id="rangePills">
+          <button type="button" class="btn btn-outline" data-days="1">近 24 小时</button>
+          <button type="button" class="btn btn-outline" data-days="7">近 7 天</button>
+          <button type="button" class="btn btn-outline active" data-days="30">近 30 天</button>
+          <button type="button" class="btn btn-outline" data-days="3650">全部历史</button>
+        </div>
+        <div class="pill-group" style="align-items:center;">
+          <span id="updatedAt" class="meta-time"></span>
+          <button type="button" id="btnRefresh" class="btn btn-primary">刷新数据</button>
+          <button type="button" id="btnCsv" class="btn btn-outline">导出中文 CSV</button>
+          <button type="button" id="btnLogout" class="btn btn-outline">退出登录</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi green">
+          <div class="kpi-label">B2B 表单询盘提交</div>
+          <div class="kpi-val" id="kRfq">0</div>
+          <div class="kpi-sub">同时自动抄送 joe.chen@dang-phi.com</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">WhatsApp 点击联系</div>
+          <div class="kpi-val" id="kWa">0</div>
+          <div class="kpi-sub">区分越南 Jeremy 与泰国 Julie</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">邮箱直接点击</div>
+          <div class="kpi-val" id="kEmail">0</div>
+          <div class="kpi-sub">mailto 业务邮箱点击</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">电话直接拨打</div>
+          <div class="kpi-val" id="kPhone">0</div>
+          <div class="kpi-sub">tel 业务电话点击</div>
+        </div>
+        <div class="kpi amber">
+          <div class="kpi-label">Google 广告来源线索</div>
+          <div class="kpi-val" id="kAdsLeads">0</div>
+          <div class="kpi-sub" id="kAdsSub">含 gclid 广告浏览 0 次</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">真实访客页面浏览</div>
+          <div class="kpi-val" id="kViews">0</div>
+          <div class="kpi-sub">已自动过滤搜索引擎与 AI 爬虫</div>
+        </div>
+      </div>
+
+      <!-- Sales Rep Split: Vietnam vs Thailand -->
+      <div class="grid-2">
+        <div class="panel">
+          <h3><span>越南业务对接 · Jeremy Lee</span><span class="tag tag-vn">+84 936 653 652</span></h3>
+          <div style="font-size:13px;color:var(--muted);">邮箱：jeremy.lee@dang-phi.com（北宁越南厂 &amp; 欧美主力询盘）</div>
+          <div class="rep-box">
+            <div class="rep-cell"><strong id="vnRfq">0</strong><span>表单询盘</span></div>
+            <div class="rep-cell"><strong id="vnWa">0</strong><span>WhatsApp</span></div>
+            <div class="rep-cell"><strong id="vnEmail">0</strong><span>点邮箱</span></div>
+            <div class="rep-cell"><strong id="vnPhone">0</strong><span>点电话</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3><span>泰国业务对接 · Julie Zhu</span><span class="tag tag-th">+66 63-773-2643</span></h3>
+          <div style="font-size:13px;color:var(--muted);">邮箱：julie@weilan.co.th（春武里 / 北榄泰国厂对接）</div>
+          <div class="rep-box">
+            <div class="rep-cell"><strong id="thRfq">0</strong><span>表单询盘</span></div>
+            <div class="rep-cell"><strong id="thWa">0</strong><span>WhatsApp</span></div>
+            <div class="rep-cell"><strong id="thEmail">0</strong><span>点邮箱</span></div>
+            <div class="rep-cell"><strong id="thPhone">0</strong><span>点电话</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Country / Source / Page Breakdown -->
+      <div class="grid-3">
+        <div class="panel">
+          <h3>访客国家 / 地区排行</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>国家 / 地区</th><th>联系/询盘</th><th>浏览量</th></tr></thead>
+              <tbody id="tblCountry"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>流量来源分布（付费 vs 免费）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>来源渠道</th><th>联系/询盘</th><th>浏览量</th></tr></thead>
+              <tbody id="tblSource"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>热门页面排行（眼镜专题 &amp; 落地页）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>页面路径</th><th>联系/询盘</th><th>浏览量</th></tr></thead>
+              <tbody id="tblPage"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Event Log -->
+      <div class="panel" style="margin-bottom:20px;">
+        <h3><span>实时行为明细流水（北京时间）</span><span id="logCount" class="meta-time"></span></h3>
+        <div class="filter-bar">
+          <select id="fType" class="select">
+            <option value="leads_only">仅看联系与询盘点击（默认）</option>
+            <option value="all">显示全部（含页面浏览）</option>
+            <option value="rfq_submit">仅看表单询盘</option>
+            <option value="whatsapp_click">仅看 WhatsApp 点击</option>
+            <option value="email_click">仅看邮箱点击</option>
+            <option value="phone_click">仅看电话点击</option>
+          </select>
+          <select id="fRegion" class="select">
+            <option value="all">全部业务区（越 + 泰）</option>
+            <option value="vietnam">仅越南（Jeremy）</option>
+            <option value="thailand">仅泰国（Julie）</option>
+          </select>
+          <select id="fSource" class="select">
+            <option value="all">全部来源</option>
+            <option value="google_ads">仅 Google 广告（gclid）</option>
+            <option value="organic_google">Google 自然搜索</option>
+            <option value="ai_search">AI 搜索引擎（GEO）</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>时间（北京）</th>
+                <th>事件类型</th>
+                <th>业务归属</th>
+                <th>点击目标 / 询盘详情</th>
+                <th>国家 / 城市</th>
+                <th>来源</th>
+                <th>所在页面</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tblEvents"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="panel">
+        <h3>总部快捷数据入口（零关联安全体系）</h3>
+        <div class="quick-links">
+          <a class="btn btn-outline" href="https://search.google.com/search-console?resource_id=sc-domain%3Adang-phi.com" target="_blank" rel="noopener">CN/HK Google Search Console（自然搜索词）</a>
+          <a class="btn btn-outline" href="https://dash.cloudflare.com/10c4f8cc8385400bbdb62d950961de7e/web-analytics/overview?siteTag~in=9d36955e584f453fb0a3224748ee9d9e&excludeBots=Yes" target="_blank" rel="noopener">Cloudflare Web Analytics（全站访客统计）</a>
+          <a class="btn btn-outline" href="https://github.com/Joe19CC/dang-phi-ops-hub/tree/main/reports" target="_blank" rel="noopener">私有 GitHub 中文周报归档</a>
+          <a class="btn btn-outline" href="https://lookerstudio.google.com/reporting/c73453ae-6570-4666-b55a-d4187f248629/page/1miFG?hl=zh-CN" target="_blank" rel="noopener">越南广告花费只读表（Looker Studio 中文界面）</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "dp_hq_dash_key";
+      var state = { key: "", days: 30, data: null };
+
+      var COUNTRY_ZH = {
+        US: "美国", GB: "英国", DE: "德国", FR: "法国", CA: "加拿大", AU: "澳大利亚",
+        JP: "日本", KR: "韩国", VN: "越南", TH: "泰国", CN: "中国内地", HK: "中国香港",
+        TW: "中国台湾", SG: "新加坡", MY: "马来西亚", ID: "印度尼西亚", IN: "印度",
+        IT: "意大利", ES: "西班牙", NL: "荷兰", CH: "瑞士", SE: "瑞典", PL: "波兰",
+        BR: "巴西", MX: "墨西哥", AE: "阿联酋", SA: "沙特", UNKNOWN: "未知"
+      };
+
+      var SOURCE_ZH = {
+        google_ads: "Google 付费广告",
+        organic_google: "Google 自然搜索",
+        ai_search: "AI 搜索推荐（GEO）",
+        organic_other: "其他搜索引擎",
+        referral: "外部网站引荐",
+        direct: "直接访问"
+      };
+
+      var EVENT_ZH = {
+        rfq_submit: { label: "表单询盘", cls: "tag-rfq" },
+        whatsapp_click: { label: "WhatsApp 点击", cls: "tag-wa" },
+        email_click: { label: "邮箱点击", cls: "tag-email" },
+        phone_click: { label: "电话点击", cls: "tag-phone" },
+        page_view: { label: "页面浏览", cls: "tag-view" }
+      };
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fmtTime(iso) {
+        if (!iso) return "-";
+        try {
+          return new Intl.DateTimeFormat("zh-CN", {
+            timeZone: "Asia/Shanghai",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+          }).format(new Date(iso));
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      function countryName(code) {
+        var c = (code || "UNKNOWN").toUpperCase();
+        return COUNTRY_ZH[c] ? COUNTRY_ZH[c] + " (" + c + ")" : c;
+      }
+
+      function sourceName(src) {
+        if (!src) return "直接访问";
+        if (SOURCE_ZH[src]) return SOURCE_ZH[src];
+        if (src.indexOf("utm:") === 0) return "推广活动 (" + src.slice(4) + ")";
+        return src;
+      }
+
+      function regionBadge(r) {
+        if (r === "vietnam") return '<span class="tag tag-vn">越南 · Jeremy</span>';
+        if (r === "thailand") return '<span class="tag tag-th">泰国 · Julie</span>';
+        return '<span class="tag tag-view">全站</span>';
+      }
+
+      function loadStats() {
+        if (!state.key) return;
+        document.getElementById("loginError").textContent = "";
+        fetch("/api/hq-stats?days=" + encodeURIComponent(state.days), {
+          headers: { "X-HQ-Key": state.key }
+        })
+          .then(function (res) {
+            return res.json().then(function (json) {
+              return { ok: res.ok, status: res.status, json: json };
+            });
+          })
+          .then(function (r) {
+            if (!r.ok) {
+              if (r.status === 401) {
+                try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+                document.getElementById("dashView").classList.add("hidden");
+                document.getElementById("loginView").classList.remove("hidden");
+              }
+              document.getElementById("loginError").textContent = r.json.error || ("请求失败 (" + r.status + ")");
+              return;
+            }
+            state.data = r.json;
+            document.getElementById("loginView").classList.add("hidden");
+            document.getElementById("dashView").classList.remove("hidden");
+            render();
+          })
+          .catch(function (err) {
+            document.getElementById("loginError").textContent = "网络请求失败：" + err.message;
+          });
+      }
+
+      function render() {
+        var d = state.data;
+        if (!d) return;
+        var s = d.summary || {};
+
+        document.getElementById("updatedAt").textContent = "更新于北京时间 " + fmtTime(d.generated_at);
+        document.getElementById("kRfq").textContent = Number(s.rfq_submit || 0);
+        document.getElementById("kWa").textContent = Number(s.whatsapp_click || 0);
+        document.getElementById("kEmail").textContent = Number(s.email_click || 0);
+        document.getElementById("kPhone").textContent = Number(s.phone_click || 0);
+        document.getElementById("kAdsLeads").textContent = Number(s.ads_leads || 0);
+        document.getElementById("kAdsSub").textContent = "含 gclid 广告浏览 " + Number(s.ads_views || 0) + " 次";
+        document.getElementById("kViews").textContent = Number(s.page_view || 0);
+
+        var vn = { rfq_submit: 0, whatsapp_click: 0, email_click: 0, phone_click: 0 };
+        var th = { rfq_submit: 0, whatsapp_click: 0, email_click: 0, phone_click: 0 };
+        (d.by_region || []).forEach(function (row) {
+          if (row.region === "vietnam") vn = row;
+          if (row.region === "thailand") th = row;
+        });
+        document.getElementById("vnRfq").textContent = Number(vn.rfq_submit || 0);
+        document.getElementById("vnWa").textContent = Number(vn.whatsapp_click || 0);
+        document.getElementById("vnEmail").textContent = Number(vn.email_click || 0);
+        document.getElementById("vnPhone").textContent = Number(vn.phone_click || 0);
+        document.getElementById("thRfq").textContent = Number(th.rfq_submit || 0);
+        document.getElementById("thWa").textContent = Number(th.whatsapp_click || 0);
+        document.getElementById("thEmail").textContent = Number(th.email_click || 0);
+        document.getElementById("thPhone").textContent = Number(th.phone_click || 0);
+
+        var cRows = (d.by_country || []).map(function (r) {
+          return "<tr><td>" + esc(countryName(r.country)) + "</td><td><strong>" + Number(r.leads || 0) + "</strong></td><td>" + Number(r.views || 0) + "</td></tr>";
+        });
+        document.getElementById("tblCountry").innerHTML = cRows.length ? cRows.join("") : '<tr><td colspan="3" class="empty">暂无记录</td></tr>';
+
+        var sRows = (d.by_source || []).map(function (r) {
+          var badge = r.source === "google_ads" ? '<span class="tag tag-ads">' + esc(sourceName(r.source)) + "</span>" : esc(sourceName(r.source));
+          return "<tr><td>" + badge + "</td><td><strong>" + Number(r.leads || 0) + "</strong></td><td>" + Number(r.views || 0) + "</td></tr>";
+        });
+        document.getElementById("tblSource").innerHTML = sRows.length ? sRows.join("") : '<tr><td colspan="3" class="empty">暂无记录</td></tr>';
+
+        var pRows = (d.by_page || []).map(function (r) {
+          return "<tr><td><code>" + esc(r.page_path) + "</code></td><td><strong>" + Number(r.leads || 0) + "</strong></td><td>" + Number(r.views || 0) + "</td></tr>";
+        });
+        document.getElementById("tblPage").innerHTML = pRows.length ? pRows.join("") : '<tr><td colspan="3" class="empty">暂无记录</td></tr>';
+
+        renderEvents();
+      }
+
+      function getFilteredEvents() {
+        var list = (state.data && state.data.events) || [];
+        var fType = document.getElementById("fType").value;
+        var fRegion = document.getElementById("fRegion").value;
+        var fSource = document.getElementById("fSource").value;
+        return list.filter(function (ev) {
+          if (fType === "leads_only" && ev.event_type === "page_view") return false;
+          if (fType !== "all" && fType !== "leads_only" && ev.event_type !== fType) return false;
+          if (fRegion !== "all" && ev.target_region !== fRegion) return false;
+          if (fSource === "google_ads" && !(ev.has_gclid || ev.traffic_source === "google_ads")) return false;
+          if (fSource !== "all" && fSource !== "google_ads" && ev.traffic_source !== fSource) return false;
+          return true;
+        });
+      }
+
+      function renderEvents() {
+        var rows = getFilteredEvents();
+        document.getElementById("logCount").textContent = "当前筛选显示 " + rows.length + " 条";
+        if (!rows.length) {
+          document.getElementById("tblEvents").innerHTML = '<tr><td colspan="8" class="empty">当前筛选条件下暂无记录（你可以切换为“显示全部”查看页面浏览记录）</td></tr>';
+          return;
+        }
+        document.getElementById("tblEvents").innerHTML = rows.map(function (ev) {
+          var meta = EVENT_ZH[ev.event_type] || { label: ev.event_type, cls: "tag-view" };
+          var details = ev.contact_target || "";
+          if (ev.event_type === "rfq_submit") {
+            var parts = [ev.rfq_category, ev.rfq_volume, ev.rfq_terms].filter(Boolean);
+            if (parts.length) details = (details ? details + " · " : "") + parts.join(" / ");
+          }
+          var loc = countryName(ev.country) + (ev.city ? " · " + ev.city : "");
+          var srcTag = ev.has_gclid
+            ? '<span class="tag tag-ads">Google 广告</span>'
+            : esc(sourceName(ev.traffic_source));
+          return (
+            "<tr>" +
+              "<td style='white-space:nowrap;'>" + esc(fmtTime(ev.created_at)) + "</td>" +
+              "<td><span class='tag " + meta.cls + "'>" + esc(meta.label) + "</span></td>" +
+              "<td>" + regionBadge(ev.target_region) + "</td>" +
+              "<td>" + esc(details || "-") + "</td>" +
+              "<td>" + esc(loc) + "</td>" +
+              "<td>" + srcTag + "</td>" +
+              "<td><code>" + esc(ev.page_path) + "</code></td>" +
+              "<td><button type='button' class='btn-danger-sm' data-del-id='" + Number(ev.id) + "'>删除</button></td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      document.getElementById("tblEvents").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-del-id]");
+        if (!btn) return;
+        var id = parseInt(btn.getAttribute("data-del-id"), 10);
+        if (!confirm("确认删除这条记录（常用于清理测试点击）？")) return;
+        fetch("/api/hq-stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-HQ-Key": state.key },
+          body: JSON.stringify({ action: "delete", id: id })
+        }).then(function () { loadStats(); });
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.key = document.getElementById("keyInput").value.trim();
+        if (document.getElementById("rememberCheck").checked) {
+          try { localStorage.setItem(STORAGE_KEY, state.key); } catch (err) {}
+        }
+        loadStats();
+      });
+
+      document.getElementById("rangePills").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-days]");
+        if (!btn) return;
+        state.days = parseInt(btn.getAttribute("data-days"), 10);
+        document.querySelectorAll("#rangePills .btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        loadStats();
+      });
+
+      ["fType", "fRegion", "fSource"].forEach(function (id) {
+        document.getElementById(id).addEventListener("change", renderEvents);
+      });
+
+      document.getElementById("btnRefresh").addEventListener("click", loadStats);
+
+      document.getElementById("btnLogout").addEventListener("click", function () {
+        state.key = "";
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        document.getElementById("keyInput").value = "";
+        document.getElementById("dashView").classList.add("hidden");
+        document.getElementById("loginView").classList.remove("hidden");
+      });
+
+      document.getElementById("btnCsv").addEventListener("click", function () {
+        var rows = getFilteredEvents();
+        var header = ["北京时间", "事件类型", "业务归属", "目标/询盘详情", "国家", "城市", "来源", "页面", "引荐URL"];
+        var lines = [header.join(",")].concat(rows.map(function (ev) {
+          var meta = EVENT_ZH[ev.event_type] || { label: ev.event_type };
+          var reg = ev.target_region === "vietnam" ? "越南-Jeremy" : (ev.target_region === "thailand" ? "泰国-Julie" : "全站");
+          var detail = [ev.contact_target, ev.rfq_category, ev.rfq_volume, ev.rfq_terms].filter(Boolean).join(" | ");
+          return [
+            fmtTime(ev.created_at), meta.label, reg, detail,
+            countryName(ev.country), ev.city || "", sourceName(ev.traffic_source),
+            ev.page_path || "", ev.referrer || ""
+          ].map(function (v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; }).join(",");
+        }));
+        var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "dang-phi-hq-leads-" + new Date().toISOString().slice(0, 10) + ".csv";
+        a.click();
+      });
+
+      try {
+        var savedKey = localStorage.getItem(STORAGE_KEY);
+        if (savedKey) {
+          state.key = savedKey;
+          loadStats();
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

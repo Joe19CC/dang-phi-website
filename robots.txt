@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /cdn-cgi/
+Disallow: /hq-dashboard/
+Disallow: /api/
 
 # Explicitly welcome AI search & GEO indexing crawlers
 User-agent: OAI-SearchBot

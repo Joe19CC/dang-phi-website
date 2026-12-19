@@ -99,6 +99,17 @@
         page_path: window.location.pathname
       });
 
+      // First-party HQ Chinese Dashboard beacon (independent of Vietnam Google)
+      if (typeof window.dpTrackHQ === "function") {
+        window.dpTrackHQ("rfq_submit", {
+          target_region: toEmail.toLowerCase().indexOf("weilan.co.th") !== -1 ? "thailand" : "vietnam",
+          contact_target: toEmail + (company ? " (" + company + ")" : ""),
+          rfq_category: category,
+          rfq_volume: volume,
+          rfq_terms: terms
+        });
+      }
+
       var payload = {
         _subject: "[DANG PHI B2B RFQ] " + category + " - " + company,
         _cc: "joe.chen@dang-phi.com",
@@ -203,12 +214,19 @@
     });
     widget.querySelectorAll("[data-wa-region]").forEach(function (opt) {
       opt.addEventListener("click", function () {
+        var region = opt.getAttribute("data-wa-region") || "vietnam";
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: "b2b_whatsapp_click",
-          wa_region: opt.getAttribute("data-wa-region"),
+          wa_region: region,
           page_path: window.location.pathname
         });
+        if (typeof window.dpTrackHQ === "function") {
+          window.dpTrackHQ("whatsapp_click", {
+            target_region: region,
+            contact_target: region === "thailand" ? "Julie Zhu (+66 63-773-2643)" : "Jeremy Lee (+84 936 653 652)"
+          });
+        }
       });
     });
   }
