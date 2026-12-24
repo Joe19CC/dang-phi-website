@@ -326,7 +326,7 @@ export async function onRequestPost(context) {
       `).bind(
         lead.created_at, lead.recipient, lead.target_region, lead.company, lead.business_email,
         lead.category, lead.volume, lead.terms, lead.message,
-        lead.page_path, lead.page_lang, lead.country, lead.city,
+        lead.page_path, lead.page_lang, lead.source_url, lead.country, lead.city,
         lead.traffic_source, lead.has_gclid
       ).run();
 
