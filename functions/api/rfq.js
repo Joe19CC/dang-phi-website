@@ -3,8 +3,8 @@
 // 1. Saves full inquiry immediately into Cloudflare D1 (`hq_rfq_leads` + `hq_events`) so ZERO leads are ever lost.
 // 2. Returns HTTP 200 instantly (<400ms) so the buyer redirects to /thank-you/ immediately.
 // 3. Uses context.waitUntil() to deliver email via:
-//    - PRIMARY: Native Cloudflare Email Sending (`env.EMAIL.send`) from `rfq@dang-phi.com` (zero external service!)
-//    - FALLBACK: `formsubmit.co` only if `env.EMAIL` binding is not yet active/propagated.
+//    - PRIMARY: Native Cloudflare Email Sending via `env.EMAIL_SERVICE` (Service Binding to `dang-phi-email-sender` Worker) or `env.EMAIL`
+//    - FALLBACK: `formsubmit.co` only if a destination address hasn't clicked its 1-time Cloudflare verification link yet.
 
 let rfqSchemaReady = false;
 
@@ -137,16 +137,36 @@ function buildEmailBodies(lead) {
   return { subject, text, html, loc, src };
 }
 
+async function sendViaCloudflareNative(env, msg) {
+  if (env && env.EMAIL && typeof env.EMAIL.send === "function") {
+    return await env.EMAIL.send(msg);
+  }
+  if (env && env.EMAIL_SERVICE && typeof env.EMAIL_SERVICE.fetch === "function") {
+    const res = await env.EMAIL_SERVICE.fetch("https://internal.dang-phi/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(msg)
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || ("HTTP " + res.status));
+    }
+    return data;
+  }
+  return null;
+}
+
 async function deliverInquiryEmail(env, leadId, lead) {
   const db = env ? env.DB : null;
   const { subject, text, html, loc, src } = buildEmailBodies(lead);
   let status = "failed";
   let errText = "";
+  const hasNative = Boolean((env && env.EMAIL) || (env && env.EMAIL_SERVICE));
 
-  // 1. PRIMARY: Native Cloudflare Email Sending binding (`env.EMAIL`)
-  if (env && env.EMAIL && typeof env.EMAIL.send === "function") {
+  // 1. PRIMARY: Native Cloudflare Email Sending (zero external service!)
+  if (hasNative) {
     try {
-      const res = await env.EMAIL.send({
+      const res = await sendViaCloudflareNative(env, {
         from: { email: "rfq@dang-phi.com", name: "DANG PHI B2B Website" },
         to: lead.recipient,
         cc: "joe.chen@dang-phi.com",
@@ -155,15 +175,31 @@ async function deliverInquiryEmail(env, leadId, lead) {
         html,
         text
       });
-      status = "sent_cf";
-      errText = res && res.messageId ? ("cf:" + String(res.messageId).slice(0, 100)) : "";
+      if (res) {
+        status = "sent_cf";
+        errText = res.messageId ? ("cf:" + String(res.messageId).slice(0, 100)) : "";
+      }
     } catch (cfErr) {
-      errText = "CF_EMAIL: " + (cfErr && cfErr.message ? cfErr.message.slice(0, 140) : "error");
+      errText = "CF_ALL: " + (cfErr && cfErr.message ? cfErr.message.slice(0, 110) : "error");
+      // If primary recipient hasn't clicked Cloudflare's verify link yet, still deliver immediately to verified HQ inbox!
+      try {
+        await sendViaCloudflareNative(env, {
+          from: { email: "rfq@dang-phi.com", name: "DANG PHI B2B Website" },
+          to: "joe.chen@dang-phi.com",
+          replyTo: lead.business_email,
+          subject: subject + " (HQ Direct Copy)",
+          html,
+          text
+        });
+        status = "sent_cf";
+      } catch (hqErr) {
+        errText += " | CF_HQ: " + (hqErr && hqErr.message ? hqErr.message.slice(0, 90) : "unverified");
+      }
     }
   }
 
-  // 2. FALLBACK: FormSubmit only if native Cloudflare EMAIL binding wasn't bound or returned an error
-  if (status !== "sent_cf") {
+  // 2. FALLBACK: FormSubmit only if native Cloudflare delivery wasn't completed for sales rep yet
+  if (status !== "sent_cf" || errText.indexOf("CF_ALL:") === 0) {
     const endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(lead.recipient);
     const payload = {
       _subject: subject,
@@ -183,32 +219,28 @@ async function deliverInquiryEmail(env, leadId, lead) {
       Language: lead.page_lang
     };
 
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 25000);
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "Origin": "https://dang-phi.com",
-            "Referer": lead.source_url || "https://dang-phi.com/"
-          },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-        const bodyText = await res.text();
-        if (res.ok) {
-          status = "sent";
-          errText = "";
-          break;
-        } else {
-          errText = (errText ? errText + " | " : "") + "FS HTTP " + res.status + ": " + bodyText.slice(0, 100);
-        }
-      } catch (err) {
-        errText = (errText ? errText + " | " : "") + (err && err.message ? err.message.slice(0, 100) : "timeout");
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Origin": "https://dang-phi.com",
+          "Referer": lead.source_url || "https://dang-phi.com/"
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (res.ok && status !== "sent_cf") {
+        status = "sent";
+        errText = "";
+      }
+    } catch (err) {
+      if (status !== "sent_cf") {
+        errText = (errText ? errText + " | " : "") + (err && err.message ? err.message.slice(0, 90) : "timeout");
       }
     }
   }
