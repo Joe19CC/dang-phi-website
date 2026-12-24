@@ -75,7 +75,7 @@
       var submitBtn = form.querySelector('button[type="submit"]');
       var toEmail = form.getAttribute("data-mailto") || "jeremy.lee@dang-phi.com";
       var customEndpoint = form.getAttribute("data-endpoint") || "";
-      var endpoint = customEndpoint || ("https://formsubmit.co/ajax/" + encodeURIComponent(toEmail));
+      var endpoint = customEndpoint || "/api/rfq";
       var originalBtnText = submitBtn ? submitBtn.textContent : "";
 
       if (submitBtn) {
@@ -99,32 +99,32 @@
         page_path: window.location.pathname
       });
 
-      // First-party HQ Chinese Dashboard beacon (independent of Vietnam Google)
-      if (typeof window.dpTrackHQ === "function") {
-        window.dpTrackHQ("rfq_submit", {
-          target_region: toEmail.toLowerCase().indexOf("weilan.co.th") !== -1 ? "thailand" : "vietnam",
-          contact_target: toEmail + (company ? " (" + company + ")" : ""),
-          rfq_category: category,
-          rfq_volume: volume,
-          rfq_terms: terms
-        });
-      }
+      var attr = {};
+      try {
+        var savedAttr = sessionStorage.getItem("dp_hq_attr");
+        if (savedAttr) attr = JSON.parse(savedAttr);
+      } catch (err) {}
 
       var payload = {
-        _subject: "[DANG PHI B2B RFQ] " + category + " - " + company,
-        _cc: "joe.chen@dang-phi.com",
-        _template: "table",
-        _captcha: "false",
-        _replyto: email,
-        Company: company,
-        Business_Email: email,
-        Product_Category: category,
-        Estimated_Volume: volume,
-        Trade_Terms: terms,
-        Project_Details: message,
-        Source_Page: window.location.href,
-        Language: document.documentElement.lang || "en"
+        recipient: toEmail,
+        company: company,
+        email: email,
+        category: category,
+        volume: volume,
+        terms: terms,
+        message: message,
+        page_path: window.location.pathname,
+        page_lang: document.documentElement.lang || "en",
+        source_url: window.location.href,
+        traffic_source: attr.traffic_source || "direct",
+        utm_source: attr.utm_source || "",
+        utm_campaign: attr.utm_campaign || "",
+        has_gclid: attr.has_gclid ? 1 : 0,
+        referrer: attr.referrer || ""
       };
+
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
 
       fetch(endpoint, {
         method: "POST",
@@ -132,19 +132,22 @@
           "Content-Type": "application/json",
           Accept: "application/json"
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
       })
         .then(function (res) {
+          if (timeoutId) clearTimeout(timeoutId);
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.json();
         })
         .then(function () {
-          // Redirect to dedicated Google Ads conversion confirmation page
+          // Redirect to dedicated Google Ads conversion confirmation page immediately
           var lang = document.documentElement.lang || "en";
           window.location.href = "/thank-you/?lang=" + encodeURIComponent(lang) + "&cat=" + encodeURIComponent(category);
         })
         .catch(function () {
-          // Graceful fallback to mailto if network blocks third-party AJAX
+          if (timeoutId) clearTimeout(timeoutId);
+          // Graceful fallback to mailto if network is offline
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = originalBtnText;

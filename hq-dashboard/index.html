@@ -409,6 +409,28 @@
         </div>
       </div>
 
+      <!-- Full B2B RFQ Inbox -->
+      <div class="panel" style="margin-bottom:20px;">
+        <h3><span>完整 B2B 询盘收件箱（直存 D1 永不丢单）</span><span id="rfqCount" class="meta-time"></span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>时间（北京）</th>
+                <th>业务归属</th>
+                <th>客户公司 / 邮箱</th>
+                <th>品类 / 数量 / 条款</th>
+                <th>项目留言详情</th>
+                <th>国家 / 来源</th>
+                <th>邮件转发</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tblRfq"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Detailed Event Log -->
       <div class="panel" style="margin-bottom:20px;">
         <h3><span>实时行为明细流水（北京时间）</span><span id="logCount" class="meta-time"></span></h3>
@@ -615,7 +637,39 @@
         });
         document.getElementById("tblPage").innerHTML = pRows.length ? pRows.join("") : '<tr><td colspan="3" class="empty">暂无记录</td></tr>';
 
+        renderRfqInbox();
         renderEvents();
+      }
+
+      function renderRfqInbox() {
+        var list = (state.data && state.data.rfq_leads) || [];
+        document.getElementById("rfqCount").textContent = "共 " + list.length + " 条完整询盘";
+        if (!list.length) {
+          document.getElementById("tblRfq").innerHTML = '<tr><td colspan="8" class="empty">暂无通过新版极速通道提交的完整询盘记录</td></tr>';
+          return;
+        }
+        document.getElementById("tblRfq").innerHTML = list.map(function (r) {
+          var emailBadge = r.email_status === "sent"
+            ? '<span class="tag tag-rfq">邮件已发送</span>'
+            : (r.email_status === "sending"
+              ? '<span class="tag tag-email">后台发送中</span>'
+              : '<span class="tag tag-phone" title="' + esc(r.email_error || "") + '">转发异常(已落库)</span>');
+          var loc = countryName(r.country) + (r.city ? " · " + r.city : "");
+          var src = r.has_gclid ? '<span class="tag tag-ads">Google 广告</span>' : esc(sourceName(r.traffic_source));
+          var specs = [r.category, r.volume, r.terms].filter(Boolean).join(" / ");
+          return (
+            "<tr>" +
+              "<td style='white-space:nowrap;'>" + esc(fmtTime(r.created_at)) + "</td>" +
+              "<td>" + regionBadge(r.target_region) + "</td>" +
+              "<td><strong>" + esc(r.company) + "</strong><br/><a href='mailto:" + esc(r.business_email) + "'>" + esc(r.business_email) + "</a></td>" +
+              "<td>" + esc(specs || "-") + "</td>" +
+              "<td style='max-width:260px;white-space:pre-wrap;word-break:break-word;'>" + esc(r.message || "-") + "</td>" +
+              "<td>" + esc(loc) + "<br/>" + src + "</td>" +
+              "<td>" + emailBadge + "</td>" +
+              "<td><button type='button' class='btn-danger-sm' data-del-rfq='" + Number(r.id) + "'>删除</button></td>" +
+            "</tr>"
+          );
+        }).join("");
       }
 
       function getFilteredEvents() {
@@ -665,6 +719,18 @@
           );
         }).join("");
       }
+
+      document.getElementById("tblRfq").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-del-rfq]");
+        if (!btn) return;
+        var id = parseInt(btn.getAttribute("data-del-rfq"), 10);
+        if (!confirm("确认删除这条询盘记录（常用于清理测试询盘）？")) return;
+        fetch("/api/hq-stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-HQ-Key": state.key },
+          body: JSON.stringify({ action: "delete_rfq", id: id })
+        }).then(function () { loadStats(); });
+      });
 
       document.getElementById("tblEvents").addEventListener("click", function (e) {
         var btn = e.target.closest("[data-del-id]");

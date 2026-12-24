@@ -54,7 +54,31 @@ async function ensureSchema(db) {
       )
     `),
     db.prepare(`CREATE INDEX IF NOT EXISTS idx_hq_events_created_at ON hq_events(created_at DESC)`),
-    db.prepare(`CREATE INDEX IF NOT EXISTS idx_hq_events_type ON hq_events(event_type)`)
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_hq_events_type ON hq_events(event_type)`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS hq_rfq_leads (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        created_at TEXT NOT NULL,
+        recipient TEXT NOT NULL,
+        target_region TEXT DEFAULT '',
+        company TEXT NOT NULL,
+        business_email TEXT NOT NULL,
+        category TEXT DEFAULT '',
+        volume TEXT DEFAULT '',
+        terms TEXT DEFAULT '',
+        message TEXT DEFAULT '',
+        page_path TEXT DEFAULT '',
+        page_lang TEXT DEFAULT '',
+        source_url TEXT DEFAULT '',
+        country TEXT DEFAULT '',
+        city TEXT DEFAULT '',
+        traffic_source TEXT DEFAULT '',
+        has_gclid INTEGER DEFAULT 0,
+        email_status TEXT DEFAULT 'pending',
+        email_error TEXT DEFAULT ''
+      )
+    `),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_hq_rfq_created_at ON hq_rfq_leads(created_at DESC)`)
   ]);
   schemaReady = true;
 }
@@ -93,7 +117,8 @@ export async function onRequestGet(context) {
       sourceRes,
       pageRes,
       dailyRes,
-      eventsRes
+      eventsRes,
+      rfqRes
     ] = await env.DB.batch([
       env.DB.prepare(`
         SELECT
@@ -180,6 +205,17 @@ export async function onRequestGet(context) {
         WHERE created_at >= ?
         ORDER BY id DESC
         LIMIT 250
+      `).bind(sinceIso),
+
+      env.DB.prepare(`
+        SELECT
+          id, created_at, recipient, target_region, company, business_email,
+          category, volume, terms, message, page_path, country, city,
+          traffic_source, has_gclid, email_status, email_error
+        FROM hq_rfq_leads
+        WHERE created_at >= ?
+        ORDER BY id DESC
+        LIMIT 100
       `).bind(sinceIso)
     ]);
 
@@ -192,7 +228,8 @@ export async function onRequestGet(context) {
       by_source: sourceRes.results || [],
       by_page: pageRes.results || [],
       daily: dailyRes.results || [],
-      events: eventsRes.results || []
+      events: eventsRes.results || [],
+      rfq_leads: rfqRes.results || []
     });
   } catch (err) {
     console.error("hq-stats query error:", err && err.message ? err.message : err);
@@ -225,6 +262,11 @@ export async function onRequestPost(context) {
   if (body.action === "delete" && Number.isInteger(body.id)) {
     await env.DB.prepare("DELETE FROM hq_events WHERE id = ?").bind(body.id).run();
     return jsonResponse({ ok: true, deleted_id: body.id });
+  }
+
+  if (body.action === "delete_rfq" && Number.isInteger(body.id)) {
+    await env.DB.prepare("DELETE FROM hq_rfq_leads WHERE id = ?").bind(body.id).run();
+    return jsonResponse({ ok: true, deleted_rfq_id: body.id });
   }
 
   return jsonResponse({ error: "不支持的操作。" }, 400);
