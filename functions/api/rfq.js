@@ -2,8 +2,9 @@
 // Sub-second B2B RFQ ingestion:
 // 1. Saves full inquiry immediately into Cloudflare D1 (`hq_rfq_leads` + `hq_events`) so ZERO leads are ever lost.
 // 2. Returns HTTP 200 instantly (<400ms) so the buyer redirects to /thank-you/ immediately.
-// 3. Uses context.waitUntil() to forward email to Jeremy/Julie + CC joe.chen@dang-phi.com asynchronously
-//    and records delivery status (`sent` / `failed`) back into D1.
+// 3. Uses context.waitUntil() to deliver email via:
+//    - PRIMARY: Native Cloudflare Email Sending (`env.EMAIL.send`) from `rfq@dang-phi.com` (zero external service!)
+//    - FALLBACK: `formsubmit.co` only if `env.EMAIL` binding is not yet active/propagated.
 
 let rfqSchemaReady = false;
 
@@ -21,6 +22,14 @@ const JSON_HEADERS = {
 function clip(val, max = 300) {
   if (val === null || val === undefined) return "";
   return String(val).trim().slice(0, max);
+}
+
+function escHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 async function ensureRfqSchema(db) {
@@ -76,63 +85,138 @@ async function ensureRfqSchema(db) {
   rfqSchemaReady = true;
 }
 
-async function forwardEmailToFormSubmit(db, leadId, lead) {
-  const endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(lead.recipient);
-  const payload = {
-    _subject: "[DANG PHI B2B RFQ] " + (lead.category || "Eyewear Inquiry") + " - " + lead.company,
-    _cc: "joe.chen@dang-phi.com",
-    _template: "table",
-    _captcha: "false",
-    _replyto: lead.business_email,
-    Company: lead.company,
-    Business_Email: lead.business_email,
-    Product_Category: lead.category,
-    Estimated_Volume: lead.volume,
-    Trade_Terms: lead.terms,
-    Project_Details: lead.message,
-    Buyer_Location: [lead.country, lead.city].filter(Boolean).join(" / ") || "Unknown",
-    Traffic_Source: lead.has_gclid ? "Google Ads (gclid)" : (lead.traffic_source || "direct"),
-    Source_Page: lead.source_url,
-    Language: lead.page_lang
-  };
+function buildEmailBodies(lead) {
+  const loc = [lead.country, lead.city].filter(Boolean).join(" / ") || "Unknown";
+  const src = lead.has_gclid ? "Google Ads (gclid)" : (lead.traffic_source || "direct");
+  const subject = "[DANG PHI B2B RFQ] " + (lead.category || "Eyewear Inquiry") + " - " + lead.company;
 
+  const text = [
+    "New B2B OEM/ODM Inquiry from dang-phi.com",
+    "----------------------------------------",
+    "Submitted At (UTC): " + lead.created_at,
+    "Assigned Sales Hub: " + (lead.target_region === "thailand" ? "Thailand (Julie Zhu)" : "Vietnam (Jeremy Lee)"),
+    "Company Name: " + lead.company,
+    "Business Email: " + lead.business_email,
+    "Product Category: " + (lead.category || "-"),
+    "Estimated Volume: " + (lead.volume || "-"),
+    "Preferred Terms: " + (lead.terms || "-"),
+    "Buyer Location: " + loc,
+    "Traffic Source: " + src,
+    "Source Page: " + lead.source_url,
+    "Page Language: " + lead.page_lang,
+    "",
+    "Project Details / Message:",
+    lead.message || "-"
+  ].join("\n");
+
+  const rows = [
+    ["Company Name", lead.company],
+    ["Business Email", lead.business_email],
+    ["Product Category", lead.category || "-"],
+    ["Estimated Volume", lead.volume || "-"],
+    ["Preferred Terms", lead.terms || "-"],
+    ["Project Details", lead.message || "-"],
+    ["Buyer Location", loc],
+    ["Traffic Source", src],
+    ["Source Page", lead.source_url],
+    ["Submitted (UTC)", lead.created_at]
+  ].map(([k, v]) =>
+    `<tr><td style="padding:10px 14px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:700;width:180px;">${escHtml(k)}</td><td style="padding:10px 14px;border:1px solid #e2e8f0;white-space:pre-wrap;">${escHtml(v)}</td></tr>`
+  ).join("");
+
+  const html = `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:680px;margin:0 auto;color:#0f172a;">
+      <div style="background:#071a2b;color:#ffffff;padding:18px 22px;border-radius:10px 10px 0 0;border-bottom:3px solid #1e8dc6;">
+        <h2 style="margin:0;font-size:18px;">DANG PHI — New B2B OEM/ODM Inquiry</h2>
+        <p style="margin:4px 0 0;font-size:13px;color:#9edbfa;">Reply directly to this email to contact ${escHtml(lead.business_email)}</p>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;background:#ffffff;">${rows}</table>
+    </div>
+  `;
+
+  return { subject, text, html, loc, src };
+}
+
+async function deliverInquiryEmail(env, leadId, lead) {
+  const db = env ? env.DB : null;
+  const { subject, text, html, loc, src } = buildEmailBodies(lead);
   let status = "failed";
   let errText = "";
 
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  // 1. PRIMARY: Native Cloudflare Email Sending binding (`env.EMAIL`)
+  if (env && env.EMAIL && typeof env.EMAIL.send === "function") {
     try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 25000);
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-          "Origin": "https://dang-phi.com",
-          "Referer": lead.source_url || "https://dang-phi.com/"
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal
+      const res = await env.EMAIL.send({
+        from: { email: "rfq@dang-phi.com", name: "DANG PHI B2B Website" },
+        to: lead.recipient,
+        cc: "joe.chen@dang-phi.com",
+        replyTo: lead.business_email,
+        subject,
+        html,
+        text
       });
-      clearTimeout(timer);
+      status = "sent_cf";
+      errText = res && res.messageId ? ("cf:" + String(res.messageId).slice(0, 100)) : "";
+    } catch (cfErr) {
+      errText = "CF_EMAIL: " + (cfErr && cfErr.message ? cfErr.message.slice(0, 140) : "error");
+    }
+  }
 
-      const text = await res.text();
-      if (res.ok) {
-        status = "sent";
-        errText = "";
-        break;
-      } else {
-        errText = "HTTP " + res.status + ": " + text.slice(0, 160);
+  // 2. FALLBACK: FormSubmit only if native Cloudflare EMAIL binding wasn't bound or returned an error
+  if (status !== "sent_cf") {
+    const endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(lead.recipient);
+    const payload = {
+      _subject: subject,
+      _cc: "joe.chen@dang-phi.com",
+      _template: "table",
+      _captcha: "false",
+      _replyto: lead.business_email,
+      Company: lead.company,
+      Business_Email: lead.business_email,
+      Product_Category: lead.category,
+      Estimated_Volume: lead.volume,
+      Trade_Terms: lead.terms,
+      Project_Details: lead.message,
+      Buyer_Location: loc,
+      Traffic_Source: src,
+      Source_Page: lead.source_url,
+      Language: lead.page_lang
+    };
+
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 25000);
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "Origin": "https://dang-phi.com",
+            "Referer": lead.source_url || "https://dang-phi.com/"
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        const bodyText = await res.text();
+        if (res.ok) {
+          status = "sent";
+          errText = "";
+          break;
+        } else {
+          errText = (errText ? errText + " | " : "") + "FS HTTP " + res.status + ": " + bodyText.slice(0, 100);
+        }
+      } catch (err) {
+        errText = (errText ? errText + " | " : "") + (err && err.message ? err.message.slice(0, 100) : "timeout");
       }
-    } catch (err) {
-      errText = err && err.message ? err.message.slice(0, 180) : "timeout/network error";
     }
   }
 
   if (db && leadId) {
     try {
       await db.prepare("UPDATE hq_rfq_leads SET email_status = ?, email_error = ? WHERE id = ?")
-        .bind(status, errText, leadId)
+        .bind(status, clip(errText, 240), leadId)
         .run();
     } catch (e) {}
   }
@@ -152,7 +236,6 @@ export async function onRequestPost(context) {
     return new Response(JSON.stringify({ ok: false, error: "Invalid JSON" }), { status: 400, headers: JSON_HEADERS });
   }
 
-  // Honeypot anti-spam field (if hidden bot trap filled, silently pretend success)
   if (body._honey && String(body._honey).trim() !== "") {
     return new Response(JSON.stringify({ ok: true }), { status: 200, headers: JSON_HEADERS });
   }
@@ -211,13 +294,12 @@ export async function onRequestPost(context) {
       `).bind(
         lead.created_at, lead.recipient, lead.target_region, lead.company, lead.business_email,
         lead.category, lead.volume, lead.terms, lead.message,
-        lead.page_path, lead.page_lang, lead.source_url, lead.country, lead.city,
+        lead.page_path, lead.page_lang, lead.country, lead.city,
         lead.traffic_source, lead.has_gclid
       ).run();
 
       leadId = insertRes && insertRes.meta ? insertRes.meta.last_row_id : null;
 
-      // Also log into unified hq_events table so KPIs & conversion breakdowns stay 100% in sync
       await env.DB.prepare(`
         INSERT INTO hq_events (
           created_at, event_type, target_region, contact_target,
@@ -237,8 +319,7 @@ export async function onRequestPost(context) {
     }
   }
 
-  // Forward email asynchronously so the buyer gets an instant <400ms redirect to /thank-you/
-  context.waitUntil(forwardEmailToFormSubmit(env ? env.DB : null, leadId, lead));
+  context.waitUntil(deliverInquiryEmail(env, leadId, lead));
 
   return new Response(JSON.stringify({ ok: true, id: leadId }), { status: 200, headers: JSON_HEADERS });
 }

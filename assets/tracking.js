@@ -160,6 +160,14 @@ window.DANG_PHI_TRACKING = {
       var telRegion = telNum.indexOf("66") !== -1 ? "thailand" : "vietnam";
       window.dataLayer.push({ event: "b2b_phone_click", contact_phone: telNum, page_path: window.location.pathname });
       window.dpTrackHQ("phone_click", { target_region: telRegion, contact_target: telNum });
+    } else if (href.indexOf("https://wa.me/") === 0 && !a.hasAttribute("data-wa-region")) {
+      var isThWa = href.indexOf("66637732643") !== -1;
+      var waReg = isThWa ? "thailand" : "vietnam";
+      window.dataLayer.push({ event: "b2b_whatsapp_click", wa_region: waReg, page_path: window.location.pathname });
+      window.dpTrackHQ("whatsapp_click", {
+        target_region: waReg,
+        contact_target: isThWa ? "Julie Zhu (+66 63-773-2643)" : "Jeremy Lee (+84 936 653 652)"
+      });
     }
   });
 })();

@@ -649,11 +649,13 @@
           return;
         }
         document.getElementById("tblRfq").innerHTML = list.map(function (r) {
-          var emailBadge = r.email_status === "sent"
-            ? '<span class="tag tag-rfq">邮件已发送</span>'
-            : (r.email_status === "sending"
-              ? '<span class="tag tag-email">后台发送中</span>'
-              : '<span class="tag tag-phone" title="' + esc(r.email_error || "") + '">转发异常(已落库)</span>');
+          var emailBadge = r.email_status === "sent_cf"
+            ? '<span class="tag tag-rfq">Cloudflare 原生已送达</span>'
+            : (r.email_status === "sent"
+              ? '<span class="tag tag-rfq">邮件已发送</span>'
+              : (r.email_status === "sending"
+                ? '<span class="tag tag-email">后台发送中</span>'
+                : '<span class="tag tag-phone" title="' + esc(r.email_error || "") + '">转发异常(已落库)</span>'));
           var loc = countryName(r.country) + (r.city ? " · " + r.city : "");
           var src = r.has_gclid ? '<span class="tag tag-ads">Google 广告</span>' : esc(sourceName(r.traffic_source));
           var specs = [r.category, r.volume, r.terms].filter(Boolean).join(" / ");
