@@ -117,6 +117,7 @@ export async function onRequestGet(context) {
       sourceRes,
       pageRes,
       dailyRes,
+      heatmapRes,
       eventsRes,
       rfqRes
     ] = await env.DB.batch([
@@ -185,14 +186,26 @@ export async function onRequestGet(context) {
 
       env.DB.prepare(`
         SELECT
-          substr(created_at, 1, 10) AS day,
+          substr(datetime(created_at, '+8 hours'), 1, 10) AS day,
+          SUM(CASE WHEN event_type = 'page_view' THEN 1 ELSE 0 END) AS views,
+          SUM(CASE WHEN event_type != 'page_view' THEN 1 ELSE 0 END) AS leads,
+          SUM(CASE WHEN has_gclid = 1 THEN 1 ELSE 0 END) AS ads
+        FROM hq_events
+        WHERE created_at >= ?
+        GROUP BY day
+        ORDER BY day ASC
+        LIMIT 90
+      `).bind(sinceIso),
+
+      env.DB.prepare(`
+        SELECT
+          CAST(strftime('%w', datetime(created_at, '+8 hours')) AS INTEGER) AS dow,
+          CAST(strftime('%H', datetime(created_at, '+8 hours')) AS INTEGER) AS hour,
           SUM(CASE WHEN event_type = 'page_view' THEN 1 ELSE 0 END) AS views,
           SUM(CASE WHEN event_type != 'page_view' THEN 1 ELSE 0 END) AS leads
         FROM hq_events
         WHERE created_at >= ?
-        GROUP BY day
-        ORDER BY day DESC
-        LIMIT 30
+        GROUP BY dow, hour
       `).bind(sinceIso),
 
       env.DB.prepare(`
@@ -228,6 +241,7 @@ export async function onRequestGet(context) {
       by_source: sourceRes.results || [],
       by_page: pageRes.results || [],
       daily: dailyRes.results || [],
+      heatmap: heatmapRes.results || [],
       events: eventsRes.results || [],
       rfq_leads: rfqRes.results || []
     });
