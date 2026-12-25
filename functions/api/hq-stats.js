@@ -269,5 +269,18 @@ export async function onRequestPost(context) {
     return jsonResponse({ ok: true, deleted_rfq_id: body.id });
   }
 
+  if (body.action === "purge_junk") {
+    const res = await env.DB.prepare(`
+      DELETE FROM hq_events
+      WHERE page_path LIKE '/wp-%'
+         OR page_path LIKE '%.php%'
+         OR page_path LIKE '/.env%'
+         OR page_path LIKE '/.git%'
+         OR page_path LIKE '/phpmyadmin%'
+         OR page_path LIKE '/xmlrpc%'
+    `).run();
+    return jsonResponse({ ok: true, purged: res && res.meta ? res.meta.changes : 0 });
+  }
+
   return jsonResponse({ error: "不支持的操作。" }, 400);
 }

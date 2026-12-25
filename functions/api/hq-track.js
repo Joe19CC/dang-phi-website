@@ -3,7 +3,8 @@
 
 let schemaReady = false;
 
-const BOT_RE = /bot|crawl|spider|slurp|mediapartners|adsbot|lighthouse|headless|phantom|puppeteer|playwright|wget|curl|python-requests|go-http-client|oai-searchbot|chatgpt-user|perplexitybot|claudebot|bytespider|ahrefs|semrush/i;
+const BOT_RE = /bot|crawl|spider|slurp|mediapartners|adsbot|lighthouse|headless|phantom|puppeteer|playwright|wget|curl|python-requests|go-http-client|oai-searchbot|chatgpt-user|perplexitybot|claudebot|bytespider|ahrefs|semrush|zgrab|masscan|nuclei|nikto|sqlmap|nmap/i;
+const SCANNER_PATH_RE = /^\/(wp-admin|wp-login|wp-content|wp-includes|wp-json|xmlrpc\.php|phpmyadmin|pma|admin|administrator|cgi-bin|\.env|\.git|\.well-known\/security|vendor\/phpunit)|\.(php|asp|aspx|jsp|env|sql|bak)$/i;
 const ALLOWED_TYPES = new Set(["rfq_submit", "whatsapp_click", "email_click", "phone_click", "page_view"]);
 
 function clip(val, max = 200) {
@@ -72,6 +73,11 @@ export async function onRequestPost(context) {
   const eventType = clip(body.event_type, 32);
   if (!ALLOWED_TYPES.has(eventType)) {
     return new Response(null, { status: 400, headers });
+  }
+
+  const pagePath = clip(body.page_path, 200);
+  if (SCANNER_PATH_RE.test(pagePath)) {
+    return new Response(null, { status: 204, headers });
   }
 
   const cf = request.cf || {};
