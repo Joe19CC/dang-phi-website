@@ -25,6 +25,9 @@ https://*.pages.dev/*
 /assets/logos/*
   Cache-Control: public, max-age=2592000
 
+/assets/flags/*
+  Cache-Control: public, max-age=2592000
+
 # Strictly hide private HQ Chinese dashboard & APIs from crawlers and edge caches
 /hq-dashboard/*
   X-Robots-Tag: noindex, nofollow

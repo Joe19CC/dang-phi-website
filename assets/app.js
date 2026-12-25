@@ -39,8 +39,8 @@
     });
   }
 
-  // Remember explicit user language choice
-  document.querySelectorAll(".lang-menu a, .footer-links a").forEach(function (link) {
+  // Remember explicit user language choice (header dropdown + footer flag bar)
+  document.querySelectorAll(".lang-menu a, .footer-links a, .footer-lang-bar a").forEach(function (link) {
     link.addEventListener("click", function () {
       var href = link.getAttribute("href") || "";
       var map = {
