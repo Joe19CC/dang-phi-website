@@ -55,11 +55,14 @@ DANG PHI is a vertically integrated global B2B eyewear and lifestyle manufacturi
 
 ---
 
-## 4. Quality Assurance, In-House Lab & Certifications
-- **Quality & Medical Regulatory**: ISO 9001:2015, EU-MDR (European Medical Device Regulation for reading/optical eyewear), cGMP, GMP.
-- **Social & Ethical Audits**: amfori BSCI, SMETA (Sedex Members Ethical Trade Audit).
-- **Sustainability & Recycled Materials**: Global Recycled Standard (GRS), ISCC (International Sustainability & Carbon Certification), Higg Index.
+## 4. Quality Assurance, In-House Lab & Verified 2026 Audits (Redacted Public Summary)
+- **US FDA 21 CFR Part 820 / UL Solutions cGMP**: Dual Certificate of Inspection & Certificate of Conformance issued March 20, 2026 (valid through April 8, 2028) by UL Verification Services Inc. (ANAB ISO/IEC 17020 & 17065) covering manufacturing, packaging, and warehousing of Sunglasses, Reading Glasses, and Optical Frames in Bac Ninh, Vietnam (0 Critical, 0 Major findings, 88% Risk-Adjusted Score), supported by active US FDA Manufacturer Registration.
+- **Bureau Veritas GRS 4.0 & RCS 2.0 Recycled Eyewear**: Active Scope Certificate (July 14, 2026 – July 13, 2027) covering Manufacturing (PR0016), Molding (PR0018), Packing (PR0020), and Printing (PR0023) across 23 certified recycled eyewear frame & lens compositions (rPC, rPA nylon, recycled acrylic/PMMA, rPET, PCTG, recycled copper + zinc/stainless steel) with per-shipment Transaction Certificates (TCs).
+- **SCAN Supply Chain Security (US C-TPAT Aligned)**: External on-site security audit achieving a 97% Post-CAPA compliance score (100% in Agricultural, Business Partner, Conveyances, Personnel, Procedural, Risk Assessment, Seal Security, and Security Training).
+- **Sedex SMETA v7 4-Pillar Ethical Trade Audit**: Semi-announced periodic audit by Intertek Vietnam (September 25–26, 2026) covering Labour Standards, Health & Safety, Environment (4-Pillar), and Business Ethics, alongside amfori BSCI alignment.
+- **Additional Quality & ESG Credentials**: ISO 9001:2015, EU-MDR (Class I medical optical & reading eyewear), ISCC (bio-circular polymers), Higg Index.
 - **In-House Testing Lab**: Equipped with Topcon optical measurement instruments testing diopter/prism accuracy, UV400 transmittance, impact resistance, hinge fatigue, coating adhesion, and salt-spray durability.
+- **Confidential Audit Access**: Full official certificates, FDA registration numbers, GRS TCs, and authorized Sedex/SCAN verification linkage are released strictly to qualified B2B buyers upon inquiry at https://dang-phi.com/#rfq.
 
 ---
 

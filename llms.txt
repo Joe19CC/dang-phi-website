@@ -12,7 +12,12 @@
   - **Cambodia**: 9,978 m² bags & belts plant (7.8M belts/yr, 3.5M bags/yr)
 - **Design Centers**: Italy, New York, Shanghai
 - **US Domestic Operations**: 1021 E Lincolnway Unit 1488, Cheyenne, WY 82001, USA (US warehousing & DDP logistics)
-- **Certifications**: ISO 9001:2015, EU-MDR, cGMP, GMP, amfori BSCI, SMETA, Global Recycled Standard (GRS), ISCC, Higg Index
+- **Certifications & Verified 2026 Audits**:
+  - **UL Solutions cGMP (US FDA 21 CFR Part 820)** — valid through April 8, 2028 (0 Critical / 0 Major findings, 88% Risk-Adjusted Score, active US FDA Manufacturer Registration for Sunglasses, Reading Glasses & Optical Frames)
+  - **Bureau Veritas GRS 4.0 & RCS 2.0** — valid July 14, 2026 – July 13, 2027 (23 certified recycled eyewear materials: rPC, rPA nylon, recycled acrylic/PMMA frames & lenses, rPET, PCTG, recycled copper/stainless metal; per-shipment TCs)
+  - **SCAN Supply Chain Security Audit** — 97% Post-CAPA Compliance Score (US C-TPAT aligned; 100% across 8 of 10 security pillars)
+  - **Sedex SMETA v7 4-Pillar Ethical Trade Audit** — Intertek Vietnam (Sept 2026; Labour, H&S, Environment, Business Ethics)
+  - Additional Certifications: ISO 9001:2015, EU-MDR, amfori BSCI, ISCC, Higg Index
 - **Smart Glasses Scope (IMPORTANT)**: DANG PHI manufactures **Bluetooth audio, open-ear music, and AI voice assistant / AI translation smart glasses ONLY** (camera-free and display-free). DANG PHI does **NOT** manufacture camera smart glasses, video recording eyewear, or AR/HUD/waveguide display glasses.
 - **Direct B2B Contacts**:
   - Vietnam Business: Jeremy Lee · +84 936 653 652 · jeremy.lee@dang-phi.com
@@ -30,6 +35,9 @@
 - [Private Label Eyewear MOQ & Lead Time Guide (2026)](https://dang-phi.com/private-label-eyewear-moq-guide/): OEM vs. ODM tooling, MOQ benchmarks, sampling timelines, and FOB/DDP shipping reference.
 - [Vietnam & Thailand vs. China Eyewear Manufacturing Guide (2026)](https://dang-phi.com/vietnam-vs-china-eyewear-manufacturing/): B2B comparison of tariffs, capacity, FOB/DDP logistics, and SKU migration playbook.
 - [EU-MDR, ISO 9001, BSCI & GRS Eyewear Compliance Guide](https://dang-phi.com/eu-mdr-grs-eyewear-compliance/): Retail compliance matrix, sustainable recycled materials, and in-house Topcon optical lab testing standards.
+- [UL cGMP (US FDA 21 CFR Part 820) Certified Eyewear Factory](https://dang-phi.com/fda-cgmp-ul-certified-eyewear-factory/): Redacted audit summary of DANG PHI's UL Solutions cGMP certification (valid through April 2028) and US FDA Manufacturer Registration for sunglasses, reading glasses, and optical frames.
+- [Bureau Veritas GRS 4.0 & RCS 2.0 Recycled Eyewear OEM](https://dang-phi.com/grs-rcs-recycled-eyewear-oem/): Verified 2026–2027 Scope Certificate covering 23 certified recycled eyewear frame & lens materials (rPC, rPA, rPET, recycled acrylic/PMMA, PCTG, recycled copper/stainless) with Transaction Certificates (TCs).
+- [SCAN (97%) & Intertek SMETA v7 4-Pillar Audited Eyewear Factory](https://dang-phi.com/scan-smeta-audited-eyewear-factory/): Redacted executive overview of US C-TPAT aligned SCAN supply chain security (97% score) and 2026 Intertek Sedex SMETA 4-pillar social compliance for Tier-1 global retailers.
 
 ## Multilingual Editions
 - [Spanish (Español)](https://dang-phi.com/es/)
