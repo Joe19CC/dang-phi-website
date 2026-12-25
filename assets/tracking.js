@@ -155,7 +155,7 @@ window.DANG_PHI_TRACKING = {
     var href = a.getAttribute("href") || "";
     if (href.indexOf("mailto:") === 0) {
       var mailAddr = href.replace("mailto:", "").split("?")[0];
-      var mailRegion = mailAddr.toLowerCase().indexOf("weilan.co.th") !== -1 ? "thailand" : "vietnam";
+      var mailRegion = (window.location.pathname || "").toLowerCase().indexOf("thailand") !== -1 || window.location.pathname === "/th/" ? "thailand" : "vietnam";
       window.dataLayer.push({ event: "b2b_email_click", contact_email: mailAddr, page_path: window.location.pathname });
       window.dpTrackHQ("email_click", { target_region: mailRegion, contact_target: mailAddr });
     } else if (href.indexOf("tel:") === 0) {

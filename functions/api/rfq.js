@@ -9,8 +9,7 @@
 let rfqSchemaReady = false;
 
 const ALLOWED_RECIPIENTS = new Set([
-  "jeremy.lee@dang-phi.com",
-  "julie@weilan.co.th"
+  "jeremy.lee@dang-phi.com"
 ]);
 
 const JSON_HEADERS = {
@@ -281,7 +280,8 @@ export async function onRequestPost(context) {
 
   const requestedRecipient = clip(body.recipient, 120).toLowerCase();
   const recipient = ALLOWED_RECIPIENTS.has(requestedRecipient) ? requestedRecipient : "jeremy.lee@dang-phi.com";
-  const targetRegion = recipient === "julie@weilan.co.th" ? "thailand" : "vietnam";
+  const pagePathLower = clip(body.page_path, 200).toLowerCase();
+  const targetRegion = (pagePathLower === "/th/" || pagePathLower.indexOf("thailand") !== -1) ? "thailand" : "vietnam";
 
   const cf = request.cf || {};
   const country = clip(cf.country || request.headers.get("CF-IPCountry") || "", 8).toUpperCase();
