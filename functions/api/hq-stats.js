@@ -78,8 +78,19 @@ async function ensureSchema(db) {
         email_error TEXT DEFAULT ''
       )
     `),
-    db.prepare(`CREATE INDEX IF NOT EXISTS idx_hq_rfq_created_at ON hq_rfq_leads(created_at DESC)`)
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_hq_rfq_created_at ON hq_rfq_leads(created_at DESC)`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS hq_ignored_ips (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ip TEXT NOT NULL UNIQUE,
+        note TEXT DEFAULT '',
+        created_at TEXT NOT NULL
+      )
+    `)
   ]);
+  try {
+    await db.prepare("ALTER TABLE hq_events ADD COLUMN ip TEXT DEFAULT ''").run();
+  } catch (e) {}
   schemaReady = true;
 }
 
@@ -119,7 +130,8 @@ export async function onRequestGet(context) {
       dailyRes,
       heatmapRes,
       eventsRes,
-      rfqRes
+      rfqRes,
+      ignoredRes
     ] = await env.DB.batch([
       env.DB.prepare(`
         SELECT
@@ -229,11 +241,19 @@ export async function onRequestGet(context) {
         WHERE created_at >= ?
         ORDER BY id DESC
         LIMIT 100
-      `).bind(sinceIso)
+      `).bind(sinceIso),
+
+      env.DB.prepare(`
+        SELECT id, ip, note, created_at
+        FROM hq_ignored_ips
+        ORDER BY id DESC
+        LIMIT 200
+      `)
     ]);
 
     return jsonResponse({
       generated_at: new Date().toISOString(),
+      viewer_ip: request.headers.get("CF-Connecting-IP") || "",
       days,
       summary: summaryRes.results[0] || {},
       by_region: regionRes.results || [],
@@ -243,7 +263,8 @@ export async function onRequestGet(context) {
       daily: dailyRes.results || [],
       heatmap: heatmapRes.results || [],
       events: eventsRes.results || [],
-      rfq_leads: rfqRes.results || []
+      rfq_leads: rfqRes.results || [],
+      ignored_ips: ignoredRes.results || []
     });
   } catch (err) {
     console.error("hq-stats query error:", err && err.message ? err.message : err);
@@ -294,6 +315,31 @@ export async function onRequestPost(context) {
          OR page_path LIKE '/xmlrpc%'
     `).run();
     return jsonResponse({ ok: true, purged: res && res.meta ? res.meta.changes : 0 });
+  }
+
+  if (body.action === "add_ignore_ip" && typeof body.ip === "string") {
+    const cleanIp = body.ip.trim().slice(0, 64);
+    const cleanNote = String(body.note || "").trim().slice(0, 120);
+    if (!cleanIp || !/^[0-9a-fA-F:.]+$/.test(cleanIp)) {
+      return jsonResponse({ error: "请输入有效的 IPv4 或 IPv6 地址。" }, 400);
+    }
+    await env.DB.prepare(`
+      INSERT INTO hq_ignored_ips (ip, note, created_at)
+      VALUES (?, ?, ?)
+      ON CONFLICT(ip) DO UPDATE SET note = excluded.note
+    `).bind(cleanIp, cleanNote, new Date().toISOString()).run();
+
+    let purged = 0;
+    if (body.purge_history) {
+      const del = await env.DB.prepare("DELETE FROM hq_events WHERE ip = ?").bind(cleanIp).run();
+      purged = del && del.meta ? del.meta.changes : 0;
+    }
+    return jsonResponse({ ok: true, ip: cleanIp, purged });
+  }
+
+  if (body.action === "remove_ignore_ip" && Number.isInteger(body.id)) {
+    await env.DB.prepare("DELETE FROM hq_ignored_ips WHERE id = ?").bind(body.id).run();
+    return jsonResponse({ ok: true, removed_id: body.id });
   }
 
   return jsonResponse({ error: "不支持的操作。" }, 400);

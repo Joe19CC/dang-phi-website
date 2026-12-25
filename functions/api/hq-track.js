@@ -1,5 +1,6 @@
 // Cloudflare Pages Function: POST /api/hq-track
 // First-party, 100% Vietnam-Google-isolated event collector writing to Cloudflare D1 (env.DB)
+// Automatically filters bots, scanner probes, and private HQ ignored IPs (stored in D1 `hq_ignored_ips`).
 
 let schemaReady = false;
 
@@ -34,12 +35,25 @@ async function ensureSchema(db) {
         rfq_volume TEXT DEFAULT '',
         rfq_terms TEXT DEFAULT '',
         referrer TEXT DEFAULT '',
-        user_agent TEXT DEFAULT ''
+        user_agent TEXT DEFAULT '',
+        ip TEXT DEFAULT ''
       )
     `),
     db.prepare(`CREATE INDEX IF NOT EXISTS idx_hq_events_created_at ON hq_events(created_at DESC)`),
-    db.prepare(`CREATE INDEX IF NOT EXISTS idx_hq_events_type ON hq_events(event_type)`)
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_hq_events_type ON hq_events(event_type)`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS hq_ignored_ips (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ip TEXT NOT NULL UNIQUE,
+        note TEXT DEFAULT '',
+        created_at TEXT NOT NULL
+      )
+    `)
   ]);
+  // Safe migration for existing hq_events tables created before `ip` column existed
+  try {
+    await db.prepare("ALTER TABLE hq_events ADD COLUMN ip TEXT DEFAULT ''").run();
+  } catch (e) {}
   schemaReady = true;
 }
 
@@ -80,25 +94,37 @@ export async function onRequestPost(context) {
     return new Response(null, { status: 204, headers });
   }
 
+  const clientIp = clip(request.headers.get("CF-Connecting-IP") || "", 64);
   const cf = request.cf || {};
   const country = clip(cf.country || request.headers.get("CF-IPCountry") || "", 8).toUpperCase();
   const city = clip(cf.city || "", 80);
 
   try {
     await ensureSchema(env.DB);
+
+    // Check private HQ ignored IP library — silently drop internal/VPN/server traffic
+    if (clientIp) {
+      const ignored = await env.DB.prepare("SELECT 1 FROM hq_ignored_ips WHERE ip = ? LIMIT 1")
+        .bind(clientIp)
+        .first();
+      if (ignored) {
+        return new Response(null, { status: 204, headers });
+      }
+    }
+
     await env.DB.prepare(`
       INSERT INTO hq_events (
         created_at, event_type, target_region, contact_target,
         page_path, page_lang, country, city,
         traffic_source, utm_source, utm_campaign, has_gclid,
-        rfq_category, rfq_volume, rfq_terms, referrer, user_agent
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        rfq_category, rfq_volume, rfq_terms, referrer, user_agent, ip
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       new Date().toISOString(),
       eventType,
       clip(body.target_region, 24),
       clip(body.contact_target, 120),
-      clip(body.page_path, 200),
+      pagePath,
       clip(body.page_lang, 12),
       country,
       city,
@@ -110,7 +136,8 @@ export async function onRequestPost(context) {
       clip(body.rfq_volume, 60),
       clip(body.rfq_terms, 60),
       clip(body.referrer, 240),
-      clip(ua, 180)
+      clip(ua, 180),
+      clientIp
     ).run();
   } catch (err) {
     console.error("hq-track insert error:", err && err.message ? err.message : err);

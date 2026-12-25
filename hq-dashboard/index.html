@@ -605,6 +605,42 @@
         </div>
       </div>
 
+      <!-- Internal IP / Self-Hosted VPN Exclusion Library -->
+      <div class="panel" style="margin-bottom:20px;">
+        <h3>
+          <span>内部 IP / 自建服务器过滤资料库（不计入统计）</span>
+          <span class="meta-time" id="viewerIpMeta"></span>
+        </h3>
+        <div class="filter-bar" style="justify-content:space-between;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="btnAddMyIp" class="btn btn-primary">一键将当前 IP 加入过滤库</button>
+            <button type="button" id="btnToggleSelf" class="btn btn-outline">本机浏览器免统计：关闭</button>
+          </div>
+          <span class="meta-time">所有过滤 IP 仅私有保存在 Cloudflare D1 数据库中，绝不写入公开代码库</span>
+        </div>
+        <form id="ipForm" class="filter-bar" style="margin-top:8px;">
+          <input id="ipInput" type="text" class="input" style="max-width:210px;padding:8px 12px;font-size:13px;" placeholder="输入 IP，如 34.x.x.x" required />
+          <input id="ipNote" type="text" class="input" style="max-width:240px;padding:8px 12px;font-size:13px;" placeholder="备注（如：新开美国 VPN / 公司网络）" />
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;">
+            <input id="ipPurge" type="checkbox" checked />同时清理该 IP 历史记录
+          </label>
+          <button type="submit" class="btn btn-outline">添加到过滤库</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>已屏蔽 IP 地址</th>
+                <th>备注说明</th>
+                <th>添加时间（北京）</th>
+                <th style="width:90px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="tblIgnoredIps"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Quick Links -->
       <div class="panel">
         <h3>总部快捷数据入口（零关联安全体系）</h3>
@@ -1058,6 +1094,37 @@
 
         renderRfqInbox();
         renderEvents();
+        renderIgnoredIps();
+      }
+
+      function syncSelfToggleBtn() {
+        var btn = document.getElementById("btnToggleSelf");
+        var on = false;
+        try { on = localStorage.getItem("dp_hq_ignore_self") === "1"; } catch (e) {}
+        btn.textContent = on ? "本机浏览器免统计：已开启 ✓" : "本机浏览器免统计：关闭";
+        btn.classList.toggle("active", on);
+      }
+
+      function renderIgnoredIps() {
+        syncSelfToggleBtn();
+        var vip = (state.data && state.data.viewer_ip) || "";
+        document.getElementById("viewerIpMeta").textContent = vip ? ("当前访问出口 IP：" + vip) : "";
+        var list = (state.data && state.data.ignored_ips) || [];
+        if (!list.length) {
+          document.getElementById("tblIgnoredIps").innerHTML = '<tr><td colspan="4" class="empty">暂未添加过滤 IP</td></tr>';
+          return;
+        }
+        document.getElementById("tblIgnoredIps").innerHTML = list.map(function (row) {
+          var isCur = vip && row.ip === vip ? ' <span class="tag tag-rfq">当前 IP</span>' : "";
+          return (
+            "<tr>" +
+              "<td><code>" + esc(row.ip) + "</code>" + isCur + "</td>" +
+              "<td>" + esc(row.note || "-") + "</td>" +
+              "<td style='white-space:nowrap;'>" + esc(fmtTime(row.created_at)) + "</td>" +
+              "<td><button type='button' class='btn-danger-sm' data-del-ip='" + Number(row.id) + "'>移除</button></td>" +
+            "</tr>"
+          );
+        }).join("");
       }
 
       function renderRfqInbox() {
@@ -1185,6 +1252,55 @@
 
       ["fType", "fRegion", "fSource"].forEach(function (id) {
         document.getElementById(id).addEventListener("change", renderEvents);
+      });
+
+      document.getElementById("btnToggleSelf").addEventListener("click", function () {
+        try {
+          var cur = localStorage.getItem("dp_hq_ignore_self") === "1";
+          if (cur) localStorage.removeItem("dp_hq_ignore_self");
+          else localStorage.setItem("dp_hq_ignore_self", "1");
+        } catch (e) {}
+        syncSelfToggleBtn();
+      });
+
+      document.getElementById("btnAddMyIp").addEventListener("click", function () {
+        var vip = (state.data && state.data.viewer_ip) || "";
+        if (!vip) return alert("未能获取当前出口 IP");
+        fetch("/api/hq-stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-HQ-Key": state.key },
+          body: JSON.stringify({ action: "add_ignore_ip", ip: vip, note: "本机/当前 VPN（一键添加）", purge_history: true })
+        }).then(function () { loadStats(); });
+      });
+
+      document.getElementById("ipForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var ip = document.getElementById("ipInput").value.trim();
+        var note = document.getElementById("ipNote").value.trim();
+        var purge = document.getElementById("ipPurge").checked;
+        if (!ip) return;
+        fetch("/api/hq-stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-HQ-Key": state.key },
+          body: JSON.stringify({ action: "add_ignore_ip", ip: ip, note: note, purge_history: purge })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (res.error) return alert(res.error);
+          document.getElementById("ipInput").value = "";
+          document.getElementById("ipNote").value = "";
+          loadStats();
+        });
+      });
+
+      document.getElementById("tblIgnoredIps").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-del-ip]");
+        if (!btn) return;
+        var id = parseInt(btn.getAttribute("data-del-ip"), 10);
+        if (!confirm("确认从过滤库移除该 IP？")) return;
+        fetch("/api/hq-stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-HQ-Key": state.key },
+          body: JSON.stringify({ action: "remove_ignore_ip", id: id })
+        }).then(function () { loadStats(); });
       });
 
       document.getElementById("btnRefresh").addEventListener("click", loadStats);

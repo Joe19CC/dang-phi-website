@@ -84,6 +84,9 @@ window.DANG_PHI_TRACKING = {
   window.dpTrackHQ = function (eventType, extra) {
     if (isInternalDash || !eventType) return;
     try {
+      if (localStorage.getItem("dp_hq_ignore_self") === "1") return;
+    } catch (e) {}
+    try {
       var payload = Object.assign({
         event_type: eventType,
         page_path: window.location.pathname || "/",
