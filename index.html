@@ -30,7 +30,7 @@
 
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/images/logo-dp.png" />
-  <link rel="stylesheet" href="/assets/styles.css?v=20261224a" />
+  <link rel="stylesheet" href="/assets/styles.css?v=20261225a" />
   <script src="/assets/tracking.js?v=20261224a"></script>
 
   <!-- SEO-safe & Google-Ads-safe auto-language detection (first visit to root / only) -->
@@ -42,7 +42,11 @@
       var saved = localStorage.getItem("dp_lang_pref");
       if (saved) return;
 
-      var supported = { es: "/es/", de: "/de/", fr: "/fr/", ja: "/ja/", vi: "/vi/", th: "/th/" };
+      var supported = {
+        es: "/es/", de: "/de/", fr: "/fr/", it: "/it/", pt: "/pt/",
+        ru: "/ru/", tr: "/tr/", ar: "/ar/", hi: "/hi/", id: "/id/",
+        ja: "/ja/", ko: "/ko/", vi: "/vi/", th: "/th/"
+      };
       var target = "";
 
       // 1. Primary signal: device / browser language preferences
@@ -62,6 +66,14 @@
         if (tz.indexOf("ho_chi_minh") !== -1 || tz.indexOf("saigon") !== -1) target = "/vi/";
         else if (tz.indexOf("bangkok") !== -1) target = "/th/";
         else if (tz.indexOf("tokyo") !== -1) target = "/ja/";
+        else if (tz.indexOf("seoul") !== -1) target = "/ko/";
+        else if (tz.indexOf("jakarta") !== -1 || tz.indexOf("makassar") !== -1) target = "/id/";
+        else if (tz.indexOf("kolkata") !== -1 || tz.indexOf("calcutta") !== -1) target = "/hi/";
+        else if (tz.indexOf("istanbul") !== -1) target = "/tr/";
+        else if (tz.indexOf("rome") !== -1 || tz.indexOf("milan") !== -1) target = "/it/";
+        else if (tz.indexOf("sao_paulo") !== -1 || tz.indexOf("lisbon") !== -1 || tz.indexOf("fortaleza") !== -1) target = "/pt/";
+        else if (tz.indexOf("moscow") !== -1 || tz.indexOf("almaty") !== -1 || tz.indexOf("yekaterinburg") !== -1) target = "/ru/";
+        else if (tz.indexOf("dubai") !== -1 || tz.indexOf("riyadh") !== -1 || tz.indexOf("cairo") !== -1 || tz.indexOf("qatar") !== -1 || tz.indexOf("kuwait") !== -1) target = "/ar/";
         else if (tz.indexOf("berlin") !== -1 || tz.indexOf("vienna") !== -1 || tz.indexOf("zurich") !== -1) target = "/de/";
         else if (tz.indexOf("paris") !== -1) target = "/fr/";
         else if (tz.indexOf("madrid") !== -1 || tz.indexOf("mexico_city") !== -1 || tz.indexOf("bogota") !== -1 || tz.indexOf("buenos_aires") !== -1 || tz.indexOf("santiago") !== -1 || tz.indexOf("lima") !== -1) target = "/es/";
@@ -185,7 +197,15 @@
             <a href="/es/" hreflang="es" role="menuitem"><span>Español</span><span class="lang-code">ES</span></a>
             <a href="/de/" hreflang="de" role="menuitem"><span>Deutsch</span><span class="lang-code">DE</span></a>
             <a href="/fr/" hreflang="fr" role="menuitem"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/it/" hreflang="it" role="menuitem"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt/" hreflang="pt" role="menuitem"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/ru/" hreflang="ru" role="menuitem"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/tr/" hreflang="tr" role="menuitem"><span>Türkçe</span><span class="lang-code">TR</span></a>
+            <a href="/ar/" hreflang="ar" role="menuitem"><span>العربية</span><span class="lang-code">AR</span></a>
+            <a href="/hi/" hreflang="hi" role="menuitem"><span>हिन्दी</span><span class="lang-code">HI</span></a>
+            <a href="/id/" hreflang="id" role="menuitem"><span>Indonesia</span><span class="lang-code">ID</span></a>
             <a href="/ja/" hreflang="ja" role="menuitem"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/" hreflang="ko" role="menuitem"><span>한국어</span><span class="lang-code">KO</span></a>
             <a href="/vi/" hreflang="vi" role="menuitem"><span>Tiếng Việt</span><span class="lang-code">VI</span></a>
             <a href="/th/" hreflang="th" role="menuitem"><span>ไทย</span><span class="lang-code">TH</span></a>
           </div>
@@ -788,6 +808,6 @@
     </div>
   </footer>
 
-  <script src="/assets/app.js?v=20261224a" defer></script>
+  <script src="/assets/app.js?v=20261225a" defer></script>
 </body>
 </html>

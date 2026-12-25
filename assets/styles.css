@@ -188,18 +188,22 @@ a:hover {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  min-width: 176px;
+  min-width: 348px;
+  max-width: min(380px, 92vw);
+  max-height: 75vh;
+  overflow-y: auto;
   background: #ffffff;
   border: 1px solid var(--slate-200);
-  border-radius: 10px;
-  padding: 6px;
+  border-radius: 12px;
+  padding: 8px;
   box-shadow: var(--shadow-lg);
   z-index: 200;
 }
 
 .lang-dropdown.open .lang-menu {
   display: grid;
-  gap: 2px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px 6px;
 }
 
 .lang-menu a {
@@ -1459,4 +1463,39 @@ a:hover {
   .contact-panel {
     padding: 24px;
   }
+  .lang-menu {
+    left: 0;
+    right: auto;
+    min-width: 280px;
+  }
+}
+
+/* RTL Language Support (Arabic /ar/) */
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="rtl"] .kpi-item {
+  border-left: none;
+  border-right: 3px solid var(--brand-500);
+}
+html[dir="rtl"] .feature-list li {
+  padding-left: 0;
+  padding-right: 18px;
+}
+html[dir="rtl"] .feature-list li::before {
+  left: auto;
+  right: 0;
+}
+html[dir="rtl"] .lang-menu {
+  right: auto;
+  left: 0;
+}
+html[dir="rtl"] .wa-widget {
+  right: auto;
+  left: 20px;
+}
+html[dir="rtl"] .wa-popover {
+  right: auto;
+  left: 0;
 }

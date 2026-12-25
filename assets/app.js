@@ -48,7 +48,15 @@
         "/es/": "es",
         "/de/": "de",
         "/fr/": "fr",
+        "/it/": "it",
+        "/pt/": "pt",
+        "/ru/": "ru",
+        "/tr/": "tr",
+        "/ar/": "ar",
+        "/hi/": "hi",
+        "/id/": "id",
         "/ja/": "ja",
+        "/ko/": "ko",
         "/vi/": "vi",
         "/th/": "th"
       };
@@ -178,7 +186,15 @@
       es: { btn: "WhatsApp B2B", title: "Ventas Directas de Fábrica", vn: "Ventas Vietnam · Jeremy Lee", th: "Ventas Tailandia · Julie Zhu", sub: "Cotización OEM/ODM rápida" },
       de: { btn: "WhatsApp B2B", title: "Direktkontakt Vertrieb", vn: "Vertrieb Vietnam · Jeremy Lee", th: "Vertrieb Thailand · Julie Zhu", sub: "Schnelle OEM/ODM-Anfrage" },
       fr: { btn: "WhatsApp B2B", title: "Contact Direct Usine", vn: "Ventes Vietnam · Jeremy Lee", th: "Ventes Thaïlande · Julie Zhu", sub: "Devis OEM/ODM rapide" },
+      it: { btn: "WhatsApp B2B", title: "Vendite Dirette di Fabbrica", vn: "Vendite Vietnam · Jeremy Lee", th: "Vendite Thailandia · Julie Zhu", sub: "Preventivo OEM/ODM rapido" },
+      pt: { btn: "WhatsApp B2B", title: "Vendas Diretas da Fábrica", vn: "Vendas Vietnã · Jeremy Lee", th: "Vendas Tailândia · Julie Zhu", sub: "Cotação OEM/ODM rápida" },
+      ru: { btn: "WhatsApp B2B", title: "Прямые продажи с фабрики", vn: "Вьетнам · Jeremy Lee", th: "Таиланд · Julie Zhu", sub: "Быстрый расчет OEM/ODM" },
+      tr: { btn: "WhatsApp B2B", title: "Doğrudan Fabrika Satış", vn: "Vietnam Satış · Jeremy Lee", th: "Tayland Satış · Julie Zhu", sub: "Hızlı OEM/ODM teklifi" },
+      ar: { btn: "WhatsApp B2B", title: "مبيعات المصنع المباشرة", vn: "مبيعات فيتنام · Jeremy Lee", th: "مبيعات تايلاند · Julie Zhu", sub: "عرض سعر OEM/ODM سريع" },
+      hi: { btn: "WhatsApp B2B", title: "सीधा फैक्ट्री सेल्स संपर्क", vn: "वियतनाम सेल्स · Jeremy Lee", th: "थाईलैंड सेल्स · Julie Zhu", sub: "त्वरित OEM/ODM कोटेशन" },
+      id: { btn: "WhatsApp B2B", title: "Penjualan Langsung Pabrik", vn: "Penjualan Vietnam · Jeremy Lee", th: "Penjualan Thailand · Julie Zhu", sub: "Penawaran OEM/ODM cepat" },
       ja: { btn: "WhatsApp B2B", title: "工場直通WhatsApp窓口", vn: "ベトナム担当 · Jeremy Lee", th: "タイ担当 · Julie Zhu", sub: "OEM/ODMお見積り・工場監査" },
+      ko: { btn: "WhatsApp B2B", title: "공장 직통 WhatsApp 상담", vn: "베트남 영업 · Jeremy Lee", th: "태국 영업 · Julie Zhu", sub: "신속한 OEM/ODM 견적 안내" },
       vi: { btn: "WhatsApp B2B", title: "Liên Hệ Trực Tiếp Nhà Máy", vn: "Kinh Doanh Việt Nam · Jeremy Lee", th: "Kinh Doanh Thái Lan · Julie Zhu", sub: "Báo giá OEM/ODM nhanh chóng" },
       th: { btn: "WhatsApp B2B", title: "ติดต่อฝ่ายขายโรงงานโดยตรง", vn: "ฝ่ายขายเวียดนาม · Jeremy Lee", th: "ฝ่ายขายไทย · Julie Zhu", sub: "ขอใบเสนอราคา OEM/ODM รวดเร็ว" }
     };

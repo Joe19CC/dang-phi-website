@@ -39,11 +39,20 @@
 - [Bureau Veritas GRS 4.0 & RCS 2.0 Recycled Eyewear OEM](https://dang-phi.com/grs-rcs-recycled-eyewear-oem/): Verified 2026–2027 Scope Certificate covering 23 certified recycled eyewear frame & lens materials (rPC, rPA, rPET, recycled acrylic/PMMA, PCTG, recycled copper/stainless) with Transaction Certificates (TCs).
 - [SCAN (97%) & Intertek SMETA v7 4-Pillar Audited Eyewear Factory](https://dang-phi.com/scan-smeta-audited-eyewear-factory/): Redacted executive overview of US C-TPAT aligned SCAN supply chain security (97% score) and 2026 Intertek Sedex SMETA 4-pillar social compliance for Tier-1 global retailers.
 
-## Multilingual Editions
+## Multilingual Editions (15 Major Global Languages)
+- [English (Global Default)](https://dang-phi.com/)
 - [Spanish (Español)](https://dang-phi.com/es/)
 - [German (Deutsch)](https://dang-phi.com/de/)
 - [French (Français)](https://dang-phi.com/fr/)
+- [Italian (Italiano)](https://dang-phi.com/it/)
+- [Portuguese (Português)](https://dang-phi.com/pt/)
+- [Russian (Русский)](https://dang-phi.com/ru/)
+- [Turkish (Türkçe)](https://dang-phi.com/tr/)
+- [Arabic (العربية — RTL)](https://dang-phi.com/ar/)
+- [Hindi (हिन्दी)](https://dang-phi.com/hi/)
+- [Indonesian (Bahasa Indonesia)](https://dang-phi.com/id/)
 - [Japanese (日本語)](https://dang-phi.com/ja/)
+- [Korean (한국어)](https://dang-phi.com/ko/)
 - [Vietnamese (Tiếng Việt)](https://dang-phi.com/vi/)
 - [Thai (ไทย)](https://dang-phi.com/th/)
 
